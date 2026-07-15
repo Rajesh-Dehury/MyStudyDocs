@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐘 PHP 8.1 &amp; 8.2 – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐘 PHP Evolution</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="php74-80.html">
+                        <span class="icon">🔹</span> PHP 7.4 &amp; 8.0
+                    </a>
+                </li>
+                <li>
+                    <a href="php81-82.html" class="active">
+                        <span class="icon">✨</span> PHP 8.1 &amp; 8.2
+                    </a>
+                </li>
+                <li>
+                    <a href="php83-84.html">
+                        <span class="icon">🆕</span> PHP 8.3 &amp; 8.4
+                    </a>
+                </li>
+                <li>
+                    <a href="best-practices.html">
+                        <span class="icon">📌</span> Upgrade Guide
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">PHP 7.4 to 8.4 Roadmap</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>✨ PHP 8.1 (November 2021)</h2>
+            <p>Added modern language features like native Enums, Readonly properties, Fibers for concurrency, and DNF types.</p>
+
+            <h3>✨ New Features</h3>
+            <ul>
+                <li><strong>Enums</strong> – native enumerations:
+                    <pre><code>enum Status {
+    case Pending;
+    case Active;
+    case Archived;
+}</code></pre>
+                </li>
+                <li><strong>Readonly Properties</strong> – properties that cannot be changed after assignment:
+                    <pre><code>class Order {
+    public function __construct(
+        public readonly int $id
+    ) {}
+}</code></pre>
+                </li>
+                <li><strong>Fibers</strong> – lightweight coroutines enabling cooperative multitasking.</li>
+                <li><strong>First-class callable syntax</strong> – fetch closure from functions:
+                    <pre><code>$len = strlen(...);</code></pre>
+                </li>
+                <li><strong>New in initializers</strong> – call <code>new</code> in default parameter declarations:
+                    <pre><code>function render(Logger $log = new FileLogger()) {}</code></pre>
+                </li>
+                <li><strong>Never type</strong> – return type indicating a script exits or throws exceptions:
+                    <pre><code>function terminate(): never {
+    exit;
+}</code></pre>
+                </li>
+            </ul>
+
+            <h3>🚫 Deprecations</h3>
+            <ul>
+                <li>Passing <code>null</code> to non-nullable parameters of built-in PHP functions.</li>
+                <li>Deprecated using <code>#</code> for comments in php.ini configs (use <code>;</code> instead).</li>
+            </ul>
+
+            <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+            <h2>⚡ PHP 8.2 (December 2022)</h2>
+            <p>Focuses on type systems improvement, deprecating dynamic variables, and security logging features.</p>
+
+            <h3>✨ New Features</h3>
+            <ul>
+                <li><strong>Readonly Classes</strong> – all properties are automatically readonly:
+                    <pre><code>readonly class Config {
+    public string $host;
+    public string $port;
+}</code></pre>
+                </li>
+                <li><strong>Disjunctive Normal Form (DNF) Types</strong> – mix union and intersection declarations:
+                    <pre><code>function process((HasId&HasName)|null $user) {}</code></pre>
+                </li>
+                <li><strong>Standalone true, false, and null types</strong>:
+                    <pre><code>function flag(): false { return false; }</code></pre>
+                </li>
+                <li><strong>Sensitive parameter redaction</strong> – hide passwords and tokens in stack traces:
+                    <pre><code>function authenticate(#[SensitiveParameter] string $password) { ... }</code></pre>
+                </li>
+            </ul>
+
+            <h3>🚫 Deprecations &amp; Changes</h3>
+            <ul>
+                <li><strong>Dynamic Properties</strong> – assigning values to undeclared properties is deprecated (becomes fatal in 9.0). Classes can opt-in using <code>#[AllowDynamicProperties]</code>.</li>
+                <li>Deprecated functions <code>utf8_encode()</code> and <code>utf8_decode()</code> (use multibyte equivalents).</li>
+            </ul>
+        </section>
+    </main>
+
+</body>
+
+</html>

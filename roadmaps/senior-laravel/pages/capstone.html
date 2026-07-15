@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀 Capstone Project – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🚀 Laravel Roadmap</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="deep-dive-laravel.html">
+                        <span class="icon">🧠</span> Laravel Deep Dive
+                    </a>
+                </li>
+                <li>
+                    <a href="phase1-laravel.html">
+                        <span class="icon">🧑‍💻</span> Phase 1: Master Laravel
+                    </a>
+                </li>
+                <li>
+                    <a href="phase2-backend.html">
+                        <span class="icon">⚙️</span> Phase 2: Backend Engineer
+                    </a>
+                </li>
+                <li>
+                    <a href="phase3-aws.html">
+                        <span class="icon">☁️</span> Phase 3: Cloud (AWS)
+                    </a>
+                </li>
+                <li>
+                    <a href="phase4-system-design.html">
+                        <span class="icon">🏗️</span> Phase 4: System Design
+                    </a>
+                </li>
+                <li>
+                    <a href="phase5-ai.html">
+                        <span class="icon">🤖</span> Phase 5: AI Integration
+                    </a>
+                </li>
+                <li>
+                    <a href="phase6-frontend.html">
+                        <span class="icon">🎨</span> Phase 6: Frontend
+                    </a>
+                </li>
+                <li>
+                    <a href="capstone.html" class="active">
+                        <span class="icon">📦</span> Capstone Project
+                    </a>
+                </li>
+                <li>
+                    <a href="priority.html">
+                        <span class="icon">🎯</span> Priority Order
+                    </a>
+                </li>
+
+                <li>
+                    <a href="career.html">
+                        <span class="icon">💭</span> Career Goals
+                    </a>
+                </li>
+                <li>
+                    <a href="plan-6-month.html">
+                        <span class="icon">📅</span> 6-Month Plan
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Laravel Developer to Senior</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section id="project" class="section">
+            <h2>📦 Capstone Project: Enterprise SaaS CRM &amp; AI Sales Hub</h2>
+            <p>
+                Build a production-grade <strong>multi‑tenant SaaS CRM</strong> that ties together Advanced Laravel, Cloud Deployment, and AI Integrations.
+            </p>
+
+            <h3>System Architecture Blueprint</h3>
+            <div class="mermaid" style="background: #f8fafc; padding: 1.5rem; border-radius: 10px; border: 1px solid #e2e8f0; margin: 1.5rem 0; display: flex; justify-content: center;">
+                graph TD
+                    A[Client React SPA] --> B[Nginx Reverse Proxy]
+                    B --> C[Laravel Octane]
+                    C --> D[Redis Cache]
+                    C --> E[MySQL Database]
+                    C --> F[S3 Storage]
+                    C --> G[AI Service]
+                    
+                    subgraph Workers
+                        H[Horizon Workers]
+                        I[Laravel Scheduler]
+                    end
+                    
+                    D --> H
+                    C --> D
+            </div>
+
+            <h3>Core Architectural Modules:</h3>
+            
+            <div class="project-card">
+                <div class="project-title">🏢 Module 1: Tenant Resolution &amp; Database Isolation</div>
+                <p class="project-desc">Establish absolute data security across multiple tenants, routing tenant workspaces securely based on subdomains or headers.</p>
+                <strong>What to do:</strong>
+                <ul class="project-steps">
+                    <li>Create dynamic subdomain routing (e.g. <code>{tenant}.app.localhost</code>) matching incoming workspace contexts.</li>
+                    <li>Configure connection switches or default query filters to prevent cross-tenant data leaks.</li>
+                    <li>Setup a tenant registration workflow that provisions initial configurations, admin roles, and seed data automatically.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">⚡ Module 2: AI Sales Co-Pilot &amp; RAG Pipelines</div>
+                <p class="project-desc">Incorporate intelligent sales assistance workflows, retrieving relevant documents and drafting communications.</p>
+                <strong>What to do:</strong>
+                <ul class="project-steps">
+                    <li>Build an AI pipeline that automatically parses lead profiles, matches them against uploaded product briefs, and drafts follow-up messages.</li>
+                    <li>Utilize embeddings stored in pgvector to find relevant context, generating rich model prompts.</li>
+                    <li>Implement WebSockets to stream AI responses word-by-word back to the user interface.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">💳 Module 3: Billing &amp; Subscriptions Engine</div>
+                <p class="project-desc">Integrate professional payments, billing accounts, and subscription tiers.</p>
+                <strong>What to do:</strong>
+                <ul class="project-steps">
+                    <li>Integrate Stripe Cashier for user subscription checkouts and billing portal access.</li>
+                    <li>Implement webhook endpoints to capture subscription renewal, failure, and cancellation events, modifying tenant permissions accordingly.</li>
+                </ul>
+            </div>
+
+            <div class="project-challenge">
+                <strong>🧠 Senior Challenge: Global Compliance &amp; Security Audit Trail</strong>
+                <p style="margin-top: 0.5rem; color: #78350f;">
+                    Implement an immutable database audit log. Write a system-wide Laravel event listener or Eloquent observer that captures every read, write, update, and delete action. Log the performing User ID, IP Address, User-Agent, changed payload attributes, and timestamp. Ensure these logs are saved to a separate read-only data store and cannot be edited or deleted by any application role (even system administrators).
+                </p>
+            </div>
+
+            <div class="success" style="margin-top: 1.5rem;">
+                🚀 Completing this Capstone project creates a highly reviewable portfolio entry proving your capabilities in system design, backend architectures, scaling systems, and modern AI engineering.
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== MERMAID DIAGRAMS ===== -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+
+</body>
+
+</html>

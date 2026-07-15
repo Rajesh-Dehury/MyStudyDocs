@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚡ Switcher Troubleshooting – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>⚡ Composer Manager</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="aliases.html">
+                        <span class="icon">🔀</span> CLI Switch Aliases
+                    </a>
+                </li>
+                <li>
+                    <a href="laravel57.html">
+                        <span class="icon">🧑‍💻</span> Laravel 5.7 Legacy
+                    </a>
+                </li>
+                <li>
+                    <a href="workflow.html">
+                        <span class="icon">🔄</span> Switcher Workflows
+                    </a>
+                </li>
+                <li>
+                    <a href="troubleshooting.html" class="active">
+                        <span class="icon">🔍</span> Troubleshooting
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">PHP Multi-Version Setup</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🔍 Troubleshooting Quick Reference</h2>
+            <p>Diagnose and resolve common environment switching issues.</p>
+            
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Issue Encountered</th><th>Command / Action to Resolve</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>PHP does not switch active paths</td><td>Clear terminal path cache: <code>hash -r &amp;&amp; which php</code></td></tr>
+                        <tr><td>Composer throws mismatch errors</td><td>Verify target version compatibility: <code>composer71 --version</code></td></tr>
+                        <tr><td>Legacy Laravel throws runtime errors</td><td>Check active PHP binary version is correct: <code>php -v</code></td></tr>
+                        <tr><td>Directory permissions block cache writes</td><td>Fix logs folder permissions: <code>chmod -R 775 storage bootstrap/cache</code></td></tr>
+                        <tr><td>Artisan cache state remains stale</td><td>Clear local cache files: <code>php artisan cache:clear</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tip">
+                💡 If a switching command hangs or target binaries show missing paths, run <code>cat ~/.zshrc</code> to confirm the homebrew links or manual installations paths are exported correctly.
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐳 Docker Compose – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐳 Docker Setup</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="basics.html">
+                        <span class="icon">⚡</span> CLI &amp; Dockerfile
+                    </a>
+                </li>
+                <li>
+                    <a href="compose.html" class="active">
+                        <span class="icon">🧩</span> Docker Compose
+                    </a>
+                </li>
+                <li>
+                    <a href="advanced.html">
+                        <span class="icon">🚀</span> Networks &amp; Volumes
+                    </a>
+                </li>
+                <li>
+                    <a href="laravel.html">
+                        <span class="icon">🧑‍💻</span> Laravel 13 Stack
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Docker Containerization Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🧩 Docker Compose</h2>
+            <p>Docker Compose lets you define and manage <strong>multi‑container</strong> applications (app + database + webserver + cache) dynamically using a single YAML configuration manifest.</p>
+
+            <h3>Common Compose Commands</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Command</th><th>What it does</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>docker-compose up</code></td><td>Start all defined services (add <code>-d</code> to run detached in background)</td></tr>
+                        <tr><td><code>docker-compose down</code></td><td>Stop and remove containers, networks, and configurations</td></tr>
+                        <tr><td><code>docker-compose down -v</code></td><td>Stop services and delete persistent database volumes</td></tr>
+                        <tr><td><code>docker-compose build</code></td><td>Rebuild images associated with local Dockerfiles</td></tr>
+                        <tr><td><code>docker-compose logs</code></td><td>Print aggregated logs of all active containers</td></tr>
+                        <tr><td><code>docker-compose exec &lt;service&gt; &lt;cmd&gt;</code></td><td>Execute interactive commands in a service container</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Example <code>docker-compose.yml</code> structure</h3>
+            <pre><code>version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "8000:80"
+    environment:
+      - APP_ENV=local
+    volumes:
+      - .:/var/www/html
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:</code></pre>
+            <div class="note">
+                ℹ️ <strong>Networking integration:</strong> In Compose, a default network is created automatically, so services can communicate with each other using their service names (e.g. connecting to database via host <code>db</code>).
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

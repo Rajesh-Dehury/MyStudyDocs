@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐘 PHP 7.4 &amp; 8.0 – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐘 PHP Evolution</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="php74-80.html" class="active">
+                        <span class="icon">🔹</span> PHP 7.4 &amp; 8.0
+                    </a>
+                </li>
+                <li>
+                    <a href="php81-82.html">
+                        <span class="icon">✨</span> PHP 8.1 &amp; 8.2
+                    </a>
+                </li>
+                <li>
+                    <a href="php83-84.html">
+                        <span class="icon">🆕</span> PHP 8.3 &amp; 8.4
+                    </a>
+                </li>
+                <li>
+                    <a href="best-practices.html">
+                        <span class="icon">📌</span> Upgrade Guide
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">PHP 7.4 to 8.4 Roadmap</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🔹 PHP 7.4 (November 2019)</h2>
+            <p>The last major release in the 7.x series, introducing typed properties, short closures, and performance preloading.</p>
+
+            <h3>✨ New Features</h3>
+            <ul>
+                <li><strong>Typed Properties</strong> – class properties can now be declared with types:
+                    <pre><code>class User {
+    public int $id;
+    public string $name;
+}</code></pre>
+                </li>
+                <li><strong>Arrow Functions (short closures)</strong> – more concise syntax for inline closures:
+                    <pre><code>$multiply = fn($x) => $x * 2;</code></pre>
+                </li>
+                <li><strong>Null Coalescing Assignment Operator</strong> (<code>??=</code>):
+                    <pre><code>$data['key'] ??= 'default';</code></pre>
+                </li>
+                <li><strong>Spread operator in arrays</strong> – unpack arrays:
+                    <pre><code>$arr = [1, 2, ...$other];</code></pre>
+                </li>
+                <li><strong>Numeric literal separators</strong> – improve readability:
+                    <pre><code>$million = 1_000_000;</code></pre>
+                </li>
+            </ul>
+
+            <h3>🚫 Deprecations</h3>
+            <ul>
+                <li>Using <code>real</code> type alias (use <code>float</code> instead).</li>
+                <li>Accessing array offsets on non-array data types (e.g., <code>null[0]</code>).</li>
+            </ul>
+
+            <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+            <h2>🚀 PHP 8.0 (November 2020)</h2>
+            <p>A major milestone introducing a JIT engine, Attributes, Union Types, and Named Arguments.</p>
+
+            <h3>✨ Major New Features</h3>
+            <ul>
+                <li><strong>JIT (Just-In-Time compilation)</strong> – compiles parts of bytecode into machine code, bypassing intermediate runs.</li>
+                <li><strong>Named Arguments</strong> – pass arguments by parameter name:
+                    <pre><code>function sendMail($to, $subject, $body) { ... }
+sendMail(body: "Text", to: "user@test.com", subject: "Hello");</code></pre>
+                </li>
+                <li><strong>Attributes (Annotations)</strong> – native structured metadata:
+                    <pre><code>#[Route('/api', methods: ['GET'])]
+function getApi() { ... }</code></pre>
+                </li>
+                <li><strong>Constructor Property Promotion</strong> – define and initialize properties in the constructor signature:
+                    <pre><code>class User {
+    public function __construct(
+        public string $name,
+        private int $age
+    ) {}
+}</code></pre>
+                </li>
+                <li><strong>Union Types</strong> – declare parameter and return types as a union of multiple types:
+                    <pre><code>function parse(int|string $input): float|int { ... }</code></pre>
+                </li>
+                <li><strong>Match Expression</strong> – return-value safe switches:
+                    <pre><code>$result = match($code) {
+    200 => 'Success',
+    404 => 'Not Found',
+    default => 'Server Error'
+};</code></pre>
+                </li>
+                <li><strong>Nullsafe Operator</strong> (<code>?-></code>) – avoid nested checks:
+                    <pre><code>$country = $user?->address?->country;</code></pre>
+                </li>
+            </ul>
+
+            <h3>🚫 Deprecations &amp; Changes</h3>
+            <ul>
+                <li>Passing no parameters to <code>get_class()</code> (use <code>get_class($this)</code> instead).</li>
+                <li>Accessing non-existent variables now throws a full <code>ErrorException</code>.</li>
+            </ul>
+        </section>
+    </main>
+
+</body>
+
+</html>

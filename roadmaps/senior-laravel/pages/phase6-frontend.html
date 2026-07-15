@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀 Phase 6: Frontend – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🚀 Laravel Roadmap</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="deep-dive-laravel.html">
+                        <span class="icon">🧠</span> Laravel Deep Dive
+                    </a>
+                </li>
+                <li>
+                    <a href="phase1-laravel.html">
+                        <span class="icon">🧑‍💻</span> Phase 1: Master Laravel
+                    </a>
+                </li>
+                <li>
+                    <a href="phase2-backend.html">
+                        <span class="icon">⚙️</span> Phase 2: Backend Engineer
+                    </a>
+                </li>
+                <li>
+                    <a href="phase3-aws.html">
+                        <span class="icon">☁️</span> Phase 3: Cloud (AWS)
+                    </a>
+                </li>
+                <li>
+                    <a href="phase4-system-design.html">
+                        <span class="icon">🏗️</span> Phase 4: System Design
+                    </a>
+                </li>
+                <li>
+                    <a href="phase5-ai.html">
+                        <span class="icon">🤖</span> Phase 5: AI Integration
+                    </a>
+                </li>
+                <li>
+                    <a href="phase6-frontend.html" class="active">
+                        <span class="icon">🎨</span> Phase 6: Frontend
+                    </a>
+                </li>
+                <li>
+                    <a href="capstone.html">
+                        <span class="icon">📦</span> Capstone Project
+                    </a>
+                </li>
+                <li>
+                    <a href="priority.html">
+                        <span class="icon">🎯</span> Priority Order
+                    </a>
+                </li>
+
+                <li>
+                    <a href="career.html">
+                        <span class="icon">💭</span> Career Goals
+                    </a>
+                </li>
+                <li>
+                    <a href="plan-6-month.html">
+                        <span class="icon">📅</span> 6-Month Plan
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Laravel Developer to Senior</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🎨 Phase 6: Frontend</h2>
+            <p>If you're mainly a backend developer, having <strong>one modern frontend framework</strong> is valuable.</p>
+
+            <h3>Recommended stack:</h3>
+            <ul>
+                <li><strong>React</strong> – most popular and versatile for enterprise SPAs</li>
+                <li><strong>TypeScript</strong> – compile-time checks and auto-complete tooling</li>
+                <li><strong>Zustand / Redux Toolkit</strong> – clean client-side state managers</li>
+                <li><strong>Tailwind CSS</strong> – utility-first responsive layout styling</li>
+                <li><strong>Laravel Sanctum</strong> – cookie-based stateful API authentication</li>
+            </ul>
+
+            <p>
+                You don't need to be an expert, but being able to <strong>build and integrate modern frontends</strong>
+                with Laravel APIs is extremely useful.
+            </p>
+
+            <h3>Projects to build:</h3>
+            
+            <div class="project-card">
+                <div class="project-title">🎨 1. Real-Time Team Collaboration Canvas</div>
+                <p class="project-desc">Build a responsive React and TypeScript Single Page Application (SPA) that communicates with a Laravel backend using cookie-based auth and displays real-time team events.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">React &amp; TypeScript</span>
+                    <span class="tech-badge">Laravel Sanctum</span>
+                    <span class="tech-badge">Zustand State</span>
+                    <span class="tech-badge">Laravel Echo / Reverb</span>
+                </div>
+                <strong>What to do:</strong>
+                <ul class="project-steps">
+                    <li>Initialize a modern React + TypeScript frontend using Vite.</li>
+                    <li>Configure cookie-based SPA authentication using Laravel Sanctum, managing CSRF cookies secure protection.</li>
+                    <li>Utilize Zustand to maintain global state (user profile, workspace items, notifications).</li>
+                    <li>Listen to WebSocket presence channels using Laravel Echo to show active team member lists and live actions (e.g. typing indicators).</li>
+                </ul>
+                <div class="project-challenge">
+                    <strong>🧠 Senior Challenge:</strong> Implement "Optimistic UI" updates. When a user creates or modifies an item, update the client-side UI immediately before the network request finishes. If the server returns a 422 validation error or a network dropout occurs, gracefully rollback the UI changes to the prior state and display a non-intrusive toast warning.
+                </div>
+            </div>
+
+            <!-- ===== CURATED RESOURCES ===== -->
+            <div class="resources-card">
+                <div class="resources-title">📚 Curated Resources to Learn</div>
+                <ul class="resources-list">
+                    <li>
+                        <a href="https://react.dev" target="_blank">React Dev Official Docs</a>
+                        <span class="resource-desc">– Learn modern hooks (useState, useEffect, useContext) and render cycles.</span>
+                    </li>
+                    <li>
+                        <a href="https://basarat.gitbook.io/typescript" target="_blank">TypeScript Deep Dive Book</a>
+                        <span class="resource-desc">– Highly recommended, free handbook on interfaces, types, generics, and compiler setups.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/pmndrs/zustand" target="_blank">Zustand state manager</a>
+                        <span class="resource-desc">– Lightweight, powerful state orchestrator for React applications.</span>
+                    </li>
+                    <li>
+                        <a href="https://tailwindcss.com/docs" target="_blank">Tailwind CSS Documentation</a>
+                        <span class="resource-desc">– Learn utility layout tokens, dark modes, and component styling.</span>
+                    </li>
+                    <li>
+                        <a href="https://laravel.com/docs/11.x/sanctum" target="_blank">Laravel Sanctum SPA Auth</a>
+                        <span class="resource-desc">– Complete guide setting up CORS, CSRF cookies, and stateful authentication.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tip">
+                💡 Focus on building <strong>full‑stack features</strong> – like a dashboard with charts,
+                real‑time updates, and file uploads – to tie everything together.
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

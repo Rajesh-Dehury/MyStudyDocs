@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚡ Laravel 5.7 Setup – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>⚡ Composer Manager</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="aliases.html">
+                        <span class="icon">🔀</span> CLI Switch Aliases
+                    </a>
+                </li>
+                <li>
+                    <a href="laravel57.html" class="active">
+                        <span class="icon">🧑‍💻</span> Laravel 5.7 Legacy
+                    </a>
+                </li>
+                <li>
+                    <a href="workflow.html">
+                        <span class="icon">🔄</span> Switcher Workflows
+                    </a>
+                </li>
+                <li>
+                    <a href="troubleshooting.html">
+                        <span class="icon">🔍</span> Troubleshooting
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">PHP Multi-Version Setup</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🧑‍💻 Create Laravel 5.7 Project</h2>
+            <p>Setup instructions to instantiate legacy Laravel applications bound to PHP 7.1 runtimes.</p>
+
+            <div class="project-card">
+                <div class="project-title">⚡ Installation Steps</div>
+                <ul class="project-steps">
+                    <li><strong>Switch environment</strong>: Run the PHP version changer alias:
+                        <pre><code>php71</code></pre>
+                    </li>
+                    <li><strong>Instantiate Project</strong>: Call the Composer wrapper pointing to PHP 7.1:
+                        <pre><code>composer71 create-project --prefer-dist laravel/laravel my-laravel57-app "5.7.*"</code></pre>
+                    </li>
+                    <li><strong>Create Environment Configuration</strong>:
+                        <pre><code>cd my-laravel57-app
+cp .env.example .env
+php artisan key:generate</code></pre>
+                    </li>
+                    <li><strong>Launch Server</strong>:
+                        <pre><code>php artisan serve</code></pre>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="success">
+                🎉 Open <code>http://127.0.0.1:8000</code> in your browser to verify the Laravel 5.7 welcome view loads successfully.
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

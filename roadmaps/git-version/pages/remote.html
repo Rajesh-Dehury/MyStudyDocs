@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐙 Git Remote Repositories – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐙 Git Version</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="basics.html">
+                        <span class="icon">⚙️</span> Git CLI Basics
+                    </a>
+                </li>
+                <li>
+                    <a href="branching.html">
+                        <span class="icon">🌿</span> Branch &amp; Rebase
+                    </a>
+                </li>
+                <li>
+                    <a href="remote.html" class="active">
+                        <span class="icon">🔗</span> Remote Repos
+                    </a>
+                </li>
+                <li>
+                    <a href="collaboration.html">
+                        <span class="icon">🐙</span> PR Collaboration
+                    </a>
+                </li>
+                <li>
+                    <a href="advanced.html">
+                        <span class="icon">🚀</span> Advanced Git
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Git Version Control Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🔗 Remote Repositories</h2>
+            <p>Share code and synchronize histories with servers like GitHub or GitLab.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Command</th><th>Explanation</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>git remote -v</code></td><td>List active remote URLs</td><td><code>git remote -v</code></td></tr>
+                        <tr><td><code>git remote add &lt;name&gt; &lt;url&gt;</code></td><td>Register a new remote repository</td><td><code>git remote add origin &lt;url&gt;</code></td></tr>
+                        <tr><td><code>git push &lt;remote&gt; &lt;branch&gt;</code></td><td>Upload local commits to remote server</td><td><code>git push origin main</code></td></tr>
+                        <tr><td><code>git push -u &lt;remote&gt; &lt;branch&gt;</code></td><td>Push and bind tracking connection</td><td><code>git push -u origin feature-auth</code></td></tr>
+                        <tr><td><code>git fetch &lt;remote&gt;</code></td><td>Download changes without merging</td><td><code>git fetch origin</code></td></tr>
+                        <tr><td><code>git pull &lt;remote&gt; &lt;branch&gt;</code></td><td>Fetch and merge remote changes</td><td><code>git pull origin main</code></td></tr>
+                        <tr><td><code>git clone &lt;url&gt;</code></td><td>Copy a remote repository locally</td><td><code>git clone &lt;url&gt;</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note">
+                ℹ️ <code>git pull</code> executes <code>git fetch</code> followed immediately by <code>git merge</code>.
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

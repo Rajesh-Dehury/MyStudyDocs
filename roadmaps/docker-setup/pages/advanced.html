@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐳 Docker Networking &amp; Volumes – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐳 Docker Setup</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="basics.html">
+                        <span class="icon">⚡</span> CLI &amp; Dockerfile
+                    </a>
+                </li>
+                <li>
+                    <a href="compose.html">
+                        <span class="icon">🧩</span> Docker Compose
+                    </a>
+                </li>
+                <li>
+                    <a href="advanced.html" class="active">
+                        <span class="icon">🚀</span> Networks &amp; Volumes
+                    </a>
+                </li>
+                <li>
+                    <a href="laravel.html">
+                        <span class="icon">🧑‍💻</span> Laravel 13 Stack
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Docker Containerization Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🌐 Networking</h2>
+            <p>By default, containers on the same user‑defined network can resolve each other dynamically via DNS names.</p>
+            <ul>
+                <li>Create a network manually: <code>docker network create mynet</code></li>
+                <li>Attach container to network: <code>docker run -d --network mynet nginx</code></li>
+                <li>In Compose, a bridge network driver is created automatically.</li>
+            </ul>
+            <p>
+                <strong>Port forwarding:</strong> <code>-p 8080:80</code> forwards <strong>host port 8080</strong> to <strong>container port 80</strong>.
+            </p>
+
+            <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+            <h2>💾 Volumes &amp; Persistence</h2>
+            <p>Volumes prevent container data loss when instances are stopped, updated, or deleted.</p>
+            <ul>
+                <li><strong>Named volume</strong> (managed in Docker directory): <code>-v mydata:/var/lib/mysql</code></li>
+                <li><strong>Bind mount</strong> (points to host path directly): <code>-v /Users/project:/var/www</code></li>
+            </ul>
+
+            <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+            <h2>🔐 Environment Variables</h2>
+            <p>Pass configurations into container startup runtimes:</p>
+            <pre><code>docker run -e APP_ENV=production -e DB_PASSWORD=secret my-app</code></pre>
+            <p>In Compose, pass parameters under service attributes:</p>
+            <pre><code>environment:
+  - APP_ENV=production
+  - DB_PASSWORD=secret</code></pre>
+        </section>
+    </main>
+
+</body>
+
+</html>

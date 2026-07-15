@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀 Phase 5: AI Integration – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🚀 Laravel Roadmap</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="deep-dive-laravel.html">
+                        <span class="icon">🧠</span> Laravel Deep Dive
+                    </a>
+                </li>
+                <li>
+                    <a href="phase1-laravel.html">
+                        <span class="icon">🧑‍💻</span> Phase 1: Master Laravel
+                    </a>
+                </li>
+                <li>
+                    <a href="phase2-backend.html">
+                        <span class="icon">⚙️</span> Phase 2: Backend Engineer
+                    </a>
+                </li>
+                <li>
+                    <a href="phase3-aws.html">
+                        <span class="icon">☁️</span> Phase 3: Cloud (AWS)
+                    </a>
+                </li>
+                <li>
+                    <a href="phase4-system-design.html">
+                        <span class="icon">🏗️</span> Phase 4: System Design
+                    </a>
+                </li>
+                <li>
+                    <a href="phase5-ai.html" class="active">
+                        <span class="icon">🤖</span> Phase 5: AI Integration
+                    </a>
+                </li>
+                <li>
+                    <a href="phase6-frontend.html">
+                        <span class="icon">🎨</span> Phase 6: Frontend
+                    </a>
+                </li>
+                <li>
+                    <a href="capstone.html">
+                        <span class="icon">📦</span> Capstone Project
+                    </a>
+                </li>
+                <li>
+                    <a href="priority.html">
+                        <span class="icon">🎯</span> Priority Order
+                    </a>
+                </li>
+
+                <li>
+                    <a href="career.html">
+                        <span class="icon">💭</span> Career Goals
+                    </a>
+                </li>
+                <li>
+                    <a href="plan-6-month.html">
+                        <span class="icon">📅</span> 6-Month Plan
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Laravel Developer to Senior</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🤖 Phase 5: AI Integration</h2>
+            <p>You don't need to become a machine learning engineer. Learn how to <strong>build AI‑powered Laravel apps</strong>.</p>
+
+            <h3>What to learn:</h3>
+            <ul>
+                <li>OpenAI API integration (GPT models, chat completions, system prompts)</li>
+                <li>Gemini API (Google models, multimodal embeddings)</li>
+                <li>Vector databases (Pinecone, Milvus, Qdrant, pgvector extension)</li>
+                <li>RAG (Retrieval‑Augmented Generation) architectures</li>
+                <li>AI Chatbots &amp; Conversational memory pipelines</li>
+                <li>Document ingestion &amp; Semantic search engines</li>
+                <li>AI Agents (Structured outputs, function calling, tool bindings)</li>
+            </ul>
+
+            <h3>Projects to build:</h3>
+            
+            <div class="project-card">
+                <div class="project-title">🤖 1. Intelligent RAG-based PDF Search Engine</div>
+                <p class="project-desc">Build a Retrieval-Augmented Generation (RAG) system in Laravel that reads uploaded PDF knowledge base documents and answers user questions based on semantic search content.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">OpenAI / Gemini SDK</span>
+                    <span class="tech-badge">pgvector / Pinecone</span>
+                    <span class="tech-badge">Text Chunking</span>
+                    <span class="tech-badge">Laravel Service Container</span>
+                </div>
+                <strong>What to do:</strong>
+                <ul class="project-steps">
+                    <li>Create an upload form accepting PDF files, using a PHP library to extract plain text.</li>
+                    <li>Write a background job that splits text into small semantic overlapping chunks (e.g. 1000 characters).</li>
+                    <li>Generate embedding vectors using the OpenAI/Gemini Embeddings API.</li>
+                    <li>Store chunks and embeddings in a database (like PostgreSQL with <code>pgvector</code> or Pinecone).</li>
+                    <li>Build a search endpoint that computes embeddings for query text and performs cosine similarity search to retrieve matching chunks.</li>
+                </ul>
+                <div class="project-challenge">
+                    <strong>🧠 Senior Challenge:</strong> Implement AI Function Calling (Agentic workflow). Configure the LLM with "tools" (JSON schema descriptions of your Laravel APIs). When a user asks a question, let the LLM decide if it needs to execute a tool (e.g., <code>fetchOrderStatus</code>) or perform document search, parse the model's call instructions, run the Laravel logic, and return the contextual response to the LLM to formulate the final answer.
+                </div>
+            </div>
+
+            <!-- ===== CURATED RESOURCES ===== -->
+            <div class="resources-card">
+                <div class="resources-title">📚 Curated Resources to Learn</div>
+                <ul class="resources-list">
+                    <li>
+                        <a href="https://platform.openai.com/docs" target="_blank">OpenAI Developer Platform docs</a>
+                        <span class="resource-desc">– Learn how API calls, rate limits, prompts, and tool calling operate.</span>
+                    </li>
+                    <li>
+                        <a href="https://ai.google.dev" target="_blank">Google AI Studio &amp; Gemini Docs</a>
+                        <span class="resource-desc">– Explore multimodal context, Gemini embeddings, and API capabilities.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/pgvector/pgvector" target="_blank">pgvector PostgreSQL extension</a>
+                        <span class="resource-desc">– Guide to setting up, storing vectors, and index methods (IVFFlat, HNSW).</span>
+                    </li>
+                    <li>
+                        <a href="https://www.pinecone.io/learn/" target="_blank">Pinecone Vector Search Learning Center</a>
+                        <span class="resource-desc">– Comprehensive guide explaining embeddings, similarities, and vector indexing.</span>
+                    </li>
+                    <li>
+                        <a href="https://platform.openai.com/docs/guides/function-calling" target="_blank">OpenAI Function Calling Guide</a>
+                        <span class="resource-desc">– Complete details on building tool calls and structured outputs.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="note">
+                ℹ️ Many businesses are looking to add <strong>AI features</strong> to existing applications.
+                This skill is in high demand.
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

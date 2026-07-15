@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀 Phase 4: System Design – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🚀 Laravel Roadmap</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="deep-dive-laravel.html">
+                        <span class="icon">🧠</span> Laravel Deep Dive
+                    </a>
+                </li>
+                <li>
+                    <a href="phase1-laravel.html">
+                        <span class="icon">🧑‍💻</span> Phase 1: Master Laravel
+                    </a>
+                </li>
+                <li>
+                    <a href="phase2-backend.html">
+                        <span class="icon">⚙️</span> Phase 2: Backend Engineer
+                    </a>
+                </li>
+                <li>
+                    <a href="phase3-aws.html">
+                        <span class="icon">☁️</span> Phase 3: Cloud (AWS)
+                    </a>
+                </li>
+                <li>
+                    <a href="phase4-system-design.html" class="active">
+                        <span class="icon">🏗️</span> Phase 4: System Design
+                    </a>
+                </li>
+                <li>
+                    <a href="phase5-ai.html">
+                        <span class="icon">🤖</span> Phase 5: AI Integration
+                    </a>
+                </li>
+                <li>
+                    <a href="phase6-frontend.html">
+                        <span class="icon">🎨</span> Phase 6: Frontend
+                    </a>
+                </li>
+                <li>
+                    <a href="capstone.html">
+                        <span class="icon">📦</span> Capstone Project
+                    </a>
+                </li>
+                <li>
+                    <a href="priority.html">
+                        <span class="icon">🎯</span> Priority Order
+                    </a>
+                </li>
+
+                <li>
+                    <a href="career.html">
+                        <span class="icon">💭</span> Career Goals
+                    </a>
+                </li>
+                <li>
+                    <a href="plan-6-month.html">
+                        <span class="icon">📅</span> 6-Month Plan
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Laravel Developer to Senior</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🏗️ Phase 4: System Design</h2>
+            <p>This is one of the <strong>biggest differentiators</strong> for senior roles.</p>
+
+            <h3>Key concepts to study:</h3>
+            <ul>
+                <li>Caching strategies (Cache-Aside, Write-Through, Redis, CDN)</li>
+                <li>Load balancing topologies (Nginx, ALB, DNS Round Robin)</li>
+                <li>CDN architectures (CloudFront, Cloudflare edge compute)</li>
+                <li>API Rate Limiting (Token Bucket, Leaky Bucket, Sliding Window algorithms)</li>
+                <li>Database partitioning &amp; Sharding</li>
+                <li>Database replication topologies (Primary-Replica read/write splits)</li>
+                <li>Event‑driven architecture (Event Sourcing, Publish-Subscribe systems)</li>
+                <li>Microservices vs. Monoliths (Tradeoffs, Domain-Driven Design)</li>
+                <li>Distributed systems principles (CAP theorem, PACELC, Eventual Consistency)</li>
+            </ul>
+
+            <h3>Projects to build:</h3>
+            
+            <div class="project-card">
+                <div class="project-title">🏗️ 1. Database Replication &amp; Read/Write Splitting Simulator</div>
+                <p class="project-desc">Design and configure a horizontal scaling database topology in Laravel, routing dynamic transactional writes and high-volume report reads.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">MySQL Replication</span>
+                    <span class="tech-badge">Laravel Database Config</span>
+                    <span class="tech-badge">Load Ingest Testing</span>
+                </div>
+                <strong>What to do:</strong>
+                <ul class="project-steps">
+                    <li>Configure a multi-database connection layout in <code>config/database.php</code> utilizing the <code>read</code> and <code>write</code> arrays.</li>
+                    <li>Set up two MySQL database containers: one Primary (Write-only) and one Replica (Read-only).</li>
+                    <li>Write a performance verification command that fetches thousands of records using Eloquent while tracing the target connection host.</li>
+                    <li>Ensure write actions (such as updates/inserts) automatically force execution on the primary connection host.</li>
+                </ul>
+                <div class="project-challenge">
+                    <strong>🧠 Senior Challenge:</strong> Resolve replica lag issues. Configure Laravel's database <code>sticky</code> option to ensure that once a record is written during a request lifecycle, all subsequent reads within that same request are immediately routed to the write database to prevent returning stale data.
+                </div>
+            </div>
+
+            <!-- ===== CURATED RESOURCES ===== -->
+            <div class="resources-card">
+                <div class="resources-title">📚 Curated Resources to Learn</div>
+                <ul class="resources-list">
+                    <li>
+                        <a href="https://github.com/donnemartin/system-design-primer" target="_blank">The System Design Primer</a>
+                        <span class="resource-desc">– An extensive, open-source guide detailing scaling, databases, caching, and network concepts.</span>
+                    </li>
+                    <li>
+                        <a href="https://bytebytego.com" target="_blank">ByteByteGo (Alex Xu)</a>
+                        <span class="resource-desc">– High-quality explanations of major architectures and real-world system patterns.</span>
+                    </li>
+                    <li>
+                        <a href="https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/" target="_blank">Designing Data-Intensive Applications (Book)</a>
+                        <span class="resource-desc">– The definitive handbook on distributed storage engines, database indexes, and consistency.</span>
+                    </li>
+                    <li>
+                        <a href="https://netflixtechblog.com" target="_blank">Netflix Tech Blog</a>
+                        <span class="resource-desc">– Learn how real enterprise systems scale media storage, CDN, caching, and databases.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tip">
+                💡 <strong>Pro tip:</strong> Many senior interviews focus on system design.
+                Practice building high‑level architectures for real‑world applications.
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

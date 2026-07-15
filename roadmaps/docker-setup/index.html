@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐳 Docker Roadmap – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐳 Docker Setup</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="index.html" class="active">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="pages/basics.html">
+                        <span class="icon">⚡</span> CLI &amp; Dockerfile
+                    </a>
+                </li>
+                <li>
+                    <a href="pages/compose.html">
+                        <span class="icon">🧩</span> Docker Compose
+                    </a>
+                </li>
+                <li>
+                    <a href="pages/advanced.html">
+                        <span class="icon">🚀</span> Networks &amp; Volumes
+                    </a>
+                </li>
+                <li>
+                    <a href="pages/laravel.html">
+                        <span class="icon">🧑‍💻</span> Laravel 13 Stack
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Docker Containerization Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🏠 Introduction to Docker</h2>
+            <p>
+                <strong>Docker</strong> lets you package your application and its dependencies
+                into a <strong>container</strong> – a lightweight, portable unit that runs consistently across any infrastructure
+                (local machine, staging server, AWS/GCP cloud). You do not need to install PHP, MySQL, Nginx, or Redis directly on your operating system;
+                Docker handles all runtimes inside isolated sandbox blocks.
+            </p>
+            <div class="tip">
+                💡 <strong>Think of a container</strong> as a lightweight virtualization capsule that shares the host OS kernel,
+                giving you dedicated user file spaces, port definitions, and background processes.
+            </div>
+            <p>
+                This roadmap covers core Docker CLI parameters, multi-stage builds, and orchestrating full-stack services using Docker Compose.
+            </p>
+            
+            <h3>🐳 Core Docker Modules</h3>
+            <div class="project-card">
+                <div class="project-title">⚡ CLI Commands &amp; Dockerfile Recipes</div>
+                <p class="project-desc">Master image pulling, container starting/stopping, building custom PHP environments, and utilizing caching directives inside Dockerfile instructions.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">🧩 Docker Compose Orchestration</div>
+                <p class="project-desc">Define and manage multi-container systems (app, webserver, caching, database) using declarative YAML manifests.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">🚀 Advanced Networks &amp; Storage Volumes</div>
+                <p class="project-desc">Abstract container communication networks, bridge interfaces, persistent data bindings, and environment security variables.</p>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

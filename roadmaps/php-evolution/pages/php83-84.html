@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐘 PHP 8.3 &amp; 8.4 – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐘 PHP Evolution</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="php74-80.html">
+                        <span class="icon">🔹</span> PHP 7.4 &amp; 8.0
+                    </a>
+                </li>
+                <li>
+                    <a href="php81-82.html">
+                        <span class="icon">✨</span> PHP 8.1 &amp; 8.2
+                    </a>
+                </li>
+                <li>
+                    <a href="php83-84.html" class="active">
+                        <span class="icon">🆕</span> PHP 8.3 &amp; 8.4
+                    </a>
+                </li>
+                <li>
+                    <a href="best-practices.html">
+                        <span class="icon">📌</span> Upgrade Guide
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">PHP 7.4 to 8.4 Roadmap</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🆕 PHP 8.3 (November 2023)</h2>
+            <p>Provides enhancements to class constants, JSON validation, and class cloning models.</p>
+
+            <h3>✨ New Features</h3>
+            <ul>
+                <li><strong>Typed Class Constants</strong> – declare type constraints on constants:
+                    <pre><code>class Database {
+    const string DRIVER = 'mysql';
+}</code></pre>
+                </li>
+                <li><strong>New <code>json_validate()</code> function</strong> – validates a JSON string without allocation:
+                    <pre><code>if (json_validate($payload)) {
+    // Fast verification
+}</code></pre>
+                </li>
+                <li><strong>Override Attribute</strong> – compile gate matching parent functions:
+                    <pre><code>#[Override]
+public function render() { ... }</code></pre>
+                </li>
+                <li><strong>Dynamic Class Constant Fetch</strong>:
+                    <pre><code>$name = 'DRIVER';
+echo Database::{$name};</code></pre>
+                </li>
+            </ul>
+
+            <h3>🚫 Deprecations</h3>
+            <ul>
+                <li>Using string arguments with <code>assert()</code> functions.</li>
+                <li>Calling <code>session_regenerate_id()</code> with parameter <code>$delete_old_session = false</code>.</li>
+            </ul>
+
+            <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+            <h2>🌟 PHP 8.4 (November 2024)</h2>
+            <p>Introduces Property Hooks, Asymmetric visibility, multibyte string support, and array lookup improvements.</p>
+
+            <h3>✨ Major New Features</h3>
+            <ul>
+                <li><strong>Property Hooks (Accessors &amp; Mutators)</strong> – write hooks inside property definitions:
+                    <pre><code>class User {
+    public string $name {
+        get => $this->name;
+        set {
+            if (strlen($value) < 3) throw new InvalidArgumentException();
+            $this->name = trim($value);
+        }
+    }
+}</code></pre>
+                </li>
+                <li><strong>Asymmetric Property Visibility</strong> – separate read/write levels:
+                    <pre><code>class Account {
+    // Readable publicly, only editable internally
+    public private(set) float $balance;
+}</code></pre>
+                </li>
+                <li><strong>New Array Functions</strong> – <code>array_find()</code> and <code>array_find_key()</code> using callback closures.</li>
+                <li><strong>Deprecated attribute</strong>:
+                    <pre><code>#[\Deprecated("Use writeLog instead")]
+public function log() { ... }</code></pre>
+                </li>
+            </ul>
+
+            <h3>🚫 Deprecations</h3>
+            <ul>
+                <li>Calling <code>mysqli::get_metadata()</code> (use <code>result_metadata()</code> instead).</li>
+            </ul>
+        </section>
+    </main>
+
+</body>
+
+</html>

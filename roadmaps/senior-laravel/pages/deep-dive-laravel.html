@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀 Laravel Deep Dive – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🚀 Laravel Roadmap</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="deep-dive-laravel.html" class="active">
+                        <span class="icon">🧠</span> Laravel Deep Dive
+                    </a>
+                </li>
+                <li>
+                    <a href="phase1-laravel.html">
+                        <span class="icon">🧑‍💻</span> Phase 1: Master Laravel
+                    </a>
+                </li>
+                <li>
+                    <a href="phase2-backend.html">
+                        <span class="icon">⚙️</span> Phase 2: Backend Engineer
+                    </a>
+                </li>
+                <li>
+                    <a href="phase3-aws.html">
+                        <span class="icon">☁️</span> Phase 3: Cloud (AWS)
+                    </a>
+                </li>
+                <li>
+                    <a href="phase4-system-design.html">
+                        <span class="icon">🏗️</span> Phase 4: System Design
+                    </a>
+                </li>
+                <li>
+                    <a href="phase5-ai.html">
+                        <span class="icon">🤖</span> Phase 5: AI Integration
+                    </a>
+                </li>
+                <li>
+                    <a href="phase6-frontend.html">
+                        <span class="icon">🎨</span> Phase 6: Frontend
+                    </a>
+                </li>
+                <li>
+                    <a href="capstone.html">
+                        <span class="icon">📦</span> Capstone Project
+                    </a>
+                </li>
+                <li>
+                    <a href="priority.html">
+                        <span class="icon">🎯</span> Priority Order
+                    </a>
+                </li>
+
+                <li>
+                    <a href="career.html">
+                        <span class="icon">💭</span> Career Goals
+                    </a>
+                </li>
+                <li>
+                    <a href="plan-6-month.html">
+                        <span class="icon">📅</span> 6-Month Plan
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Laravel Developer to Senior</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🧠 Laravel Framework Deep Dive</h2>
+            <p>Understand how Laravel operates under the hood, what design patterns govern its core, and how to build efficient, maintainable enterprise applications.</p>
+
+            <!-- Section 1: Under the Hood -->
+            <h3>🔍 1. What Does What (Core Lifecycle &amp; Pipelines)</h3>
+            
+            <div class="project-card">
+                <div class="project-title">⚙️ The HTTP Request Lifecycle</div>
+                <p class="project-desc">Every request to a Laravel application passes through a highly structured bootstrapping pipeline before producing a response.</p>
+                <ul class="project-steps">
+                    <li><strong>Entry Point (public/index.php)</strong>: Loads the Composer-generated auto-loader definitions and retrieves the HTTP Kernel instance from the bootstrap script.</li>
+                    <li><strong>HTTP Kernel</strong>: Bootstraps the application (loads environment parameters, framework configurations, configures exception handlers) and routes the request through global middleware.</li>
+                    <li><strong>Service Providers</strong>: The bootstrapping core. Laravel loops through providers listed in <code>config/app.php</code>, calling their <code>register()</code> methods (exclusively for container bindings) followed by <code>boot()</code>.</li>
+                    <li><strong>Routing &amp; Middleware handshake</strong>: The Router matches the request URL, executes route-specific middlewares (auth, validation, throttle), and executes the Controller action.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">⛓️ The Pipeline Pattern (Middleware Architecture)</div>
+                <p class="project-desc">Laravel middleware utilizes the Pipeline pattern using PHP closures. You can use the <code>Pipeline</code> facade programmatically to run objects through a series of discrete action classes.</p>
+                <pre><code>// Programmatic Pipeline Example
+use Illuminate\Support\Facades\Pipeline;
+
+$order = Pipeline::send($order)
+    ->through([
+        CalculateTaxes::class,
+        ApplyDiscounts::class,
+        VerifyWarehouseStock::class,
+    ])
+    ->then(fn ($order) => $order->save());</code></pre>
+                <div class="note">
+                    ℹ️ <strong>Senior Context:</strong> Every step (or "pipe") receives the object and a <code>$next</code> closure. This makes it incredibly simple to write isolated, single-responsibility checkout filters.
+                </div>
+            </div>
+
+            <!-- Section 2: Design Patterns -->
+            <h3>🏗️ 2. Design Patterns in Laravel</h3>
+            
+            <div class="project-card">
+                <div class="project-title">🧩 Service Container (Advanced Binding Patterns)</div>
+                <p class="project-desc">The brain of Laravel. Resolves class dependencies automatically using PHP Reflection. Supports advanced patterns like Factory Bindings, Contextual Bindings, and Tagging.</p>
+                
+                <h4>Factory Bindings:</h4>
+                <pre><code>// Resolve class with custom configurations
+$this->app->bind(VideoProcessor::class, function ($app) {
+    return new VideoProcessor(
+        $app->make(S3Disk::class),
+        config('services.video.limit')
+    );
+});</code></pre>
+
+                <h4>Contextual Bindings:</h4>
+                <pre><code>// Swap instances based on the calling class
+$this->app->when(OrderController::class)
+    ->needs(PaymentGateway::class)
+    ->give(StripePaymentGateway::class);
+
+$this->app->when(SubscriptionController::class)
+    ->needs(PaymentGateway::class)
+    ->give(PayPalPaymentGateway::class);</code></pre>
+
+                <h4>Tagging Bindings:</h4>
+                <pre><code>// Bind multiple classes under a single tag
+$this->app->tag([SpeedyMailer::class, CloudMailer::class], 'mailers');
+
+$this->app->bind(CampaignManager::class, function ($app) {
+    return new CampaignManager($app->tagged('mailers'));
+});</code></pre>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">💼 Service Layer &amp; Action Pattern</div>
+                <p class="project-desc">Keep controllers thin and extract core business rules into standalone classes. This enhances reusability across HTTP requests, CLI commands, and queued jobs.</p>
+                <pre><code>// app/Actions/CreateOrderAction.php
+class CreateOrderAction
+{
+    public function execute(array $data): Order
+    {
+        return DB::transaction(function () use ($data) {
+            $order = Order::create($data);
+            $order->items()->createMany($data['items']);
+            return $order;
+        });
+    }
+}</code></pre>
+                <div class="tip">
+                    💡 <strong>Testability Advantage:</strong> Placing rules in Action classes allows you to test your core business flows without mocking HTTP headers, request payloads, or router sessions.
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">👁️ Repository &amp; Observer Patterns</div>
+                <p class="project-desc">Observers monitor model lifecycles without polluting the model code. Repositories abstract raw database fetches.</p>
+                <pre><code>// app/Observers/OrderObserver.php
+class OrderObserver
+{
+    public function created(Order $order): void
+    {
+        // Automatically queue confirmation email on model save
+        SendOrderConfirmationEmail::dispatch($order);
+    }
+}</code></pre>
+            </div>
+
+            <!-- Section 3: Best Practices -->
+            <h3>📋 3. Best Practices for Senior Developers</h3>
+
+            <div class="project-card">
+                <div class="project-title">🔒 Database Locks: Shared vs. Update</div>
+                <p class="project-desc">Learn when to apply database level locks to prevent race conditions during high-volume reads and updates.</p>
+                <ul class="project-steps">
+                    <li><strong>Shared Lock (<code>sharedLock()</code>)</strong>: Prevents selected rows from being modified by other sessions until the transaction ends. Other sessions can read the rows, but cannot update them.</li>
+                    <li><strong>Lock For Update (<code>lockForUpdate()</code>)</strong>: Prevents selected rows from being updated, deleted, or selected by other shared locks. Essential for operations that check inventory balance before charging payment.</li>
+                </ul>
+                <pre><code>// Prevent double-claiming voucher codes
+DB::transaction(function () use ($voucherId) {
+    $voucher = Voucher::where('id', $voucherId)
+        ->lockForUpdate()
+        ->first();
+
+    if ($voucher && $voucher->is_available) {
+        $voucher->update(['is_available' => false]);
+    }
+});</code></pre>
+                <div class="tip">
+                    💡 <strong>Deadlock Retries:</strong> Use <code>DB::transaction()</code>'s second argument to automatically retry a transaction if a database deadlock is encountered: <code>DB::transaction(fn() => ..., 3)</code> (tries up to 3 times).
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">🚫 Eager Loading &amp; Prevent Lazy Loading</div>
+                <p class="project-desc">Prevent N+1 query loops. Configure Laravel to throw an exception in local development when a model attempts to lazy load relationships.</p>
+                <pre><code>// AppServiceProvider.php
+use Illuminate\Database\Eloquent\Model;
+
+public function boot(): void
+{
+    // Fail immediately in local env if a relationship is lazy loaded
+    Model::preventLazyLoading(! $this->app->isProduction());
+}</code></pre>
+            </div>
+
+            <!-- Section 4: Efficiency & Performance -->
+            <h3>⚡ 4. How to Build an Efficient App (Performance)</h3>
+
+            <div class="project-card">
+                <div class="project-title">🏎️ Memory-Resident Servers (Laravel Octane)</div>
+                <p class="project-desc">Laravel Octane executes your application using high-performance servers like Swoole or FrankenPHP. It boots the framework once, keeps it in memory, and feeds incoming requests directly to the loaded kernel.</p>
+                
+                <h4>Octane Memory Leak Pitfall:</h4>
+                <p class="project-desc">Since services are kept in memory across separate client requests, static properties and container singletons can leak state. Avoid storing request-specific parameters inside class attributes.</p>
+                
+                <pre><code>// WRONG (State Leaks across requests)
+class TaxCalculator {
+    public static $taxRate; // Do not do this in Octane!
+}
+
+// CORRECT (Resolve dynamically or clear state)
+class TaxCalculator {
+    public function calculate(Order $order, float $taxRate) {
+        return $order->total * $taxRate;
+    }
+}</code></pre>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">🏛️ Modular Monolith &amp; Domain Isolation</div>
+                <p class="project-desc">As applications scale, flat MVC files (<code>app/Models</code>, <code>app/Http/Controllers</code>) become difficult to manage. Restructure large applications into Domain Modules to isolate context boundaries.</p>
+                <pre><code>app/
+├── Domains/
+│   ├── Orders/
+│   │   ├── Models/
+│   │   ├── Actions/
+│   │   └── Events/
+│   └── Billing/
+│       ├── Models/
+│       ├── Services/
+│       └── Listeners/
+└── Http/
+    ├── Controllers/
+    └── Middleware/</code></pre>
+                <div class="tip">
+                    💡 Domains should only communicate with other domains via Interfaces, Services, or Event dispatchers, keeping individual modules highly pluggable and mockable.
+                </div>
+            </div>
+
+            <!-- ===== CURATED RESOURCES ===== -->
+            <div class="resources-card">
+                <div class="resources-title">📚 Curated Resources for Deeper Understanding</div>
+                <ul class="resources-list">
+                    <li>
+                        <a href="https://laravel.com/docs/11.x/lifecycle" target="_blank">Laravel Request Lifecycle Guide</a>
+                        <span class="resource-desc">– Official documentation explaining how entry points, kernels, and providers interact.</span>
+                    </li>
+                    <li>
+                        <a href="https://spatie.be" target="_blank">Spatie: Laravel Beyond CRUD</a>
+                        <span class="resource-desc">– Premium architectural patterns, Domain-Driven Design (DDD) in Laravel, and static analysis setups.</span>
+                    </li>
+                    <li>
+                        <a href="https://adamwathan.me" target="_blank">Refactoring to Collections (Adam Wathan)</a>
+                        <span class="resource-desc">– Learn how to write cleaner, more efficient query collections.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

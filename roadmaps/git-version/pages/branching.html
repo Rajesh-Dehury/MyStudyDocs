@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐙 Git Branching &amp; Merging – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐙 Git Version</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="basics.html">
+                        <span class="icon">⚙️</span> Git CLI Basics
+                    </a>
+                </li>
+                <li>
+                    <a href="branching.html" class="active">
+                        <span class="icon">🌿</span> Branch &amp; Rebase
+                    </a>
+                </li>
+                <li>
+                    <a href="remote.html">
+                        <span class="icon">🔗</span> Remote Repos
+                    </a>
+                </li>
+                <li>
+                    <a href="collaboration.html">
+                        <span class="icon">🐙</span> PR Collaboration
+                    </a>
+                </li>
+                <li>
+                    <a href="advanced.html">
+                        <span class="icon">🚀</span> Advanced Git
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Git Version Control Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🌿 Branching &amp; Merging</h2>
+            <p>Branches let you isolate feature development from the main stable codebase tip.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Command</th><th>Explanation</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>git branch</code></td><td>List local branches</td><td><code>git branch</code></td></tr>
+                        <tr><td><code>git branch &lt;name&gt;</code></td><td>Create a new branch</td><td><code>git branch feature-auth</code></td></tr>
+                        <tr><td><code>git checkout &lt;branch&gt;</code></td><td>Switch working directory to a branch</td><td><code>git checkout feature-auth</code></td></tr>
+                        <tr><td><code>git checkout -b &lt;name&gt;</code></td><td>Create and switch to a new branch</td><td><code>git checkout -b feature-auth</code></td></tr>
+                        <tr><td><code>git merge &lt;branch&gt;</code></td><td>Merge target branch into current branch</td><td><code>git merge feature-auth</code></td></tr>
+                        <tr><td><code>git branch -d &lt;branch&gt;</code></td><td>Delete a merged branch</td><td><code>git branch -d feature-auth</code></td></tr>
+                        <tr><td><code>git rebase &lt;branch&gt;</code></td><td>Reapply commits on top of another base tip</td><td><code>git rebase main</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tip">
+                💡 <strong>Best practice:</strong> Keep your main branch stable; create feature branches for new work. Merge them via pull requests on GitHub.
+            </div>
+
+            <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+            <h3>Merge vs Rebase</h3>
+            <ul>
+                <li><strong>Merge</strong> creates an explicit merge commit, preserving commit history exactly as it occurred chronologically.</li>
+                <li><strong>Rebase</strong> rewrites commit history by moving your local changes to sit on top of the target branch's latest commit, producing a clean, linear history.</li>
+            </ul>
+        </section>
+    </main>
+
+</body>
+
+</html>

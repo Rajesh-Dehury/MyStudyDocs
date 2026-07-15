@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐘 PHP Upgrade Guide – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐘 PHP Evolution</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="php74-80.html">
+                        <span class="icon">🔹</span> PHP 7.4 &amp; 8.0
+                    </a>
+                </li>
+                <li>
+                    <a href="php81-82.html">
+                        <span class="icon">✨</span> PHP 8.1 &amp; 8.2
+                    </a>
+                </li>
+                <li>
+                    <a href="php83-84.html">
+                        <span class="icon">🆕</span> PHP 8.3 &amp; 8.4
+                    </a>
+                </li>
+                <li>
+                    <a href="best-practices.html" class="active">
+                        <span class="icon">📌</span> Upgrade Guide
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">PHP 7.4 to 8.4 Roadmap</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>📌 Upgrade Guide &amp; Recommendations</h2>
+            <p>Transitioning from older versions to modern PHP brings multiple benefits in speed, type safety, and syntax clarity.</p>
+
+            <h3>Why Upgrade?</h3>
+            <ul>
+                <li><strong>Performance</strong> – JIT compiler, OPcache preloading, and engine-level array optimization.</li>
+                <li><strong>Type Safety</strong> – union/intersection/DNF types, readonly properties, enums, typed constants.</li>
+                <li><strong>Cleaner Code</strong> – arrow functions, match expressions, constructor property promotions, and property hooks.</li>
+                <li><strong>Security</strong> – regular vulnerability fixes and deprecation of old, insecure hashing or session methods.</li>
+            </ul>
+
+            <h3>Key Breaking Changes per Version</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Version Transition</th><th>Major BC Breaks / Deprecations</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>7.4 → 8.0</td><td>JIT, named arguments, attributes, union types, constructor promotion, match, nullsafe operator. Deprecation of many old functions.</td></tr>
+                        <tr><td>8.0 → 8.1</td><td>Enums, readonly properties, fibers, never type, intersection types. Deprecation of passing null to non-nullable internal functions.</td></tr>
+                        <tr><td>8.1 → 8.2</td><td>Readonly classes, DNF types, true/false/null types. Deprecation of dynamic properties (will become fatal in 9.0).</td></tr>
+                        <tr><td>8.2 → 8.3</td><td>Typed constants, json_validate(), override attribute. Deprecation of assert(string).</td></tr>
+                        <tr><td>8.3 → 8.4</td><td>Property hooks, asymmetric visibility, new array functions. Deprecation of old session and mysqli methods.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Senior Recommendations for Migration</h3>
+            <div class="project-card">
+                <div class="project-title">⚡ Step-by-Step Upgrade Blueprint</div>
+                <ul class="project-steps">
+                    <li><strong>Set constraints in composer.json</strong>: Restrict package installations to PHP versions that match your code targets.</li>
+                    <li><strong>Static Analysis Checks</strong>: Implement PHPStan or Psalm with level 5+ settings to detect type inconsistencies before running compilers.</li>
+                    <li><strong>Deprecation logging</strong>: Enable full error reporting in development (<code>error_reporting = E_ALL</code>) to catch dynamic properties or deprecated built-ins.</li>
+                    <li><strong>Pest/PHPUnit test sweeps</strong>: Write unit coverage for data models to ensure dynamic type casting behaves consistently under PHP 8.x engines.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

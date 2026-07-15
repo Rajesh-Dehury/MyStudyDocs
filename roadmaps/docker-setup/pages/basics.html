@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐳 Docker CLI &amp; Dockerfile – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐳 Docker Setup</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="basics.html" class="active">
+                        <span class="icon">⚡</span> CLI &amp; Dockerfile
+                    </a>
+                </li>
+                <li>
+                    <a href="compose.html">
+                        <span class="icon">🧩</span> Docker Compose
+                    </a>
+                </li>
+                <li>
+                    <a href="advanced.html">
+                        <span class="icon">🚀</span> Networks &amp; Volumes
+                    </a>
+                </li>
+                <li>
+                    <a href="laravel.html">
+                        <span class="icon">🧑‍💻</span> Laravel 13 Stack
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Docker Containerization Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>⚡ Basic Docker Commands</h2>
+            <p>Everyday commands you'll use to manage containers, download images, and trace execution logs.</p>
+            
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Command</th><th>What it does</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>docker pull &lt;image&gt;</code></td><td>Download an image from Docker Hub</td><td><code>docker pull php:8.3-fpm</code></td></tr>
+                        <tr><td><code>docker run &lt;image&gt;</code></td><td>Create and start a container</td><td><code>docker run -d -p 80:80 nginx</code></td></tr>
+                        <tr><td><code>docker ps</code></td><td>List running containers</td><td><code>docker ps</code></td></tr>
+                        <tr><td><code>docker ps -a</code></td><td>List all containers (including stopped)</td><td><code>docker ps -a</code></td></tr>
+                        <tr><td><code>docker stop &lt;container&gt;</code></td><td>Stop a running container</td><td><code>docker stop laravel_app</code></td></tr>
+                        <tr><td><code>docker start &lt;container&gt;</code></td><td>Start a stopped container</td><td><code>docker start laravel_app</code></td></tr>
+                        <tr><td><code>docker rm &lt;container&gt;</code></td><td>Delete a stopped container</td><td><code>docker rm laravel_app</code></td></tr>
+                        <tr><td><code>docker rmi &lt;image&gt;</code></td><td>Delete an image from local store</td><td><code>docker rmi php:8.3-fpm</code></td></tr>
+                        <tr><td><code>docker exec -it &lt;container&gt; &lt;cmd&gt;</code></td><td>Run interactive shell command in container</td><td><code>docker exec -it laravel_app bash</code></td></tr>
+                        <tr><td><code>docker logs &lt;container&gt;</code></td><td>Show logs of a container</td><td><code>docker logs laravel_app</code></td></tr>
+                        <tr><td><code>docker build -t &lt;name&gt; &lt;path&gt;</code></td><td>Build an image from a Dockerfile</td><td><code>docker build -t custom-php .</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tip">
+                💡 <strong>Useful CLI flags:</strong>
+                <code>-d</code> run container in background (detached mode),
+                <code>-p host:container</code> forward host ports to container endpoints,
+                <code>-v host:container</code> mount a directory/volume.
+            </div>
+
+            <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+            <h2>📄 The Dockerfile Specification</h2>
+            <p>A <strong>Dockerfile</strong> is a blueprint manifest compiling custom images sequentially.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Instruction</th><th>Explanation</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>FROM</code></td><td>Base parent image to bootstrap from</td><td><code>FROM php:8.3-fpm</code></td></tr>
+                        <tr><td><code>RUN</code></td><td>Execute shell commands during build</td><td><code>RUN apt-get update &amp;&amp; apt-get install -y git</code></td></tr>
+                        <tr><td><code>COPY</code></td><td>Copy files from host directory into image</td><td><code>COPY . /var/www/html</code></td></tr>
+                        <tr><td><code>WORKDIR</code></td><td>Set working directory for following commands</td><td><code>WORKDIR /var/www/html</code></td></tr>
+                        <tr><td><code>CMD</code></td><td>Default execution command when starting container</td><td><code>CMD ["php-fpm"]</code></td></tr>
+                        <tr><td><code>EXPOSE</code></td><td>Informational port documentation</td><td><code>EXPOSE 9000</code></td></tr>
+                        <tr><td><code>ENV</code></td><td>Set runtime environment variables</td><td><code>ENV APP_ENV=production</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Simple Dockerfile Template</h3>
+            <pre><code>FROM php:8.2-fpm
+WORKDIR /var/www/html
+COPY . .
+RUN docker-php-ext-install pdo_mysql
+EXPOSE 9000
+CMD ["php-fpm"]</code></pre>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀 Enterprise Developer Roadmaps &amp; Learning Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .dashboard-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 280px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #cbd5e1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .card-footer {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.15s ease;
+        }
+
+        .dashboard-card:hover .card-footer {
+            color: #1d4ed8;
+        }
+
+        .welcome-hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            border: 1px solid #334155;
+        }
+
+        .welcome-hero h2 {
+            color: #ffffff;
+            border-bottom: none;
+            padding-bottom: 0;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-hero p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🚀 Learning Hub</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="index.html" class="active">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="roadmaps/senior-laravel/index.html">
+                        <span class="icon">🏆</span> Senior Laravel
+                    </a>
+                </li>
+                <li>
+                    <a href="roadmaps/php-evolution/index.html">
+                        <span class="icon">🐘</span> Modern PHP
+                    </a>
+                </li>
+                <li>
+                    <a href="roadmaps/docker-setup/index.html">
+                        <span class="icon">🐳</span> Docker Setup
+                    </a>
+                </li>
+                <li>
+                    <a href="roadmaps/git-version/index.html">
+                        <span class="icon">🐙</span> Git Version
+                    </a>
+                </li>
+                <li>
+                    <a href="roadmaps/composer-switcher/index.html">
+                        <span class="icon">⚡</span> Composer Switcher
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Developer study dashboard</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <div class="welcome-hero">
+                <h2>🚀 Enterprise Developer Roadmaps</h2>
+                <p>Access your modular study guides, active checklists, and framework deep dives in one place.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Card 1: Senior Laravel -->
+                <a href="roadmaps/senior-laravel/index.html" class="dashboard-card">
+                    <div>
+                        <div class="card-header">
+                            <span class="card-icon">🏆</span>
+                            <h3 class="card-title">Senior Laravel</h3>
+                        </div>
+                        <p class="card-desc">Advanced Laravel container bindings, queue tuning, AWS cloud deploys, vector database search, and SaaS CRM capstones.</p>
+                    </div>
+                    <div class="card-footer">
+                        Explore Roadmap ➔
+                    </div>
+                </a>
+
+                <!-- Card 2: Modern PHP -->
+                <a href="roadmaps/php-evolution/index.html" class="dashboard-card">
+                    <div>
+                        <div class="card-header">
+                            <span class="card-icon">🐘</span>
+                            <h3 class="card-title">Modern PHP</h3>
+                        </div>
+                        <p class="card-desc">Deep dive into PHP evolution from 7.4 through 8.4. Master Property Promotion, Match statements, Enums, Readonly, and Property Hooks.</p>
+                    </div>
+                    <div class="card-footer">
+                        Explore Roadmap ➔
+                    </div>
+                </a>
+
+                <!-- Card 3: Docker -->
+                <a href="roadmaps/docker-setup/index.html" class="dashboard-card">
+                    <div>
+                        <div class="card-header">
+                            <span class="card-icon">🐳</span>
+                            <h3 class="card-title">Docker Setup</h3>
+                        </div>
+                        <p class="card-desc">Learn container orchestration, Dockerfiles, docker-compose configuration, volumes, networks, and production builds.</p>
+                    </div>
+                    <div class="card-footer">
+                        Explore Roadmap ➔
+                    </div>
+                </a>
+
+                <!-- Card 4: Git -->
+                <a href="roadmaps/git-version/index.html" class="dashboard-card">
+                    <div>
+                        <div class="card-header">
+                            <span class="card-icon">🐙</span>
+                            <h3 class="card-title">Git Version Control</h3>
+                        </div>
+                        <p class="card-desc">Master git architectures, local workflows, merge vs. rebase strategies, remote forks, code reviews, conflict resolutions, and reflogs.</p>
+                    </div>
+                    <div class="card-footer">
+                        Explore Roadmap ➔
+                    </div>
+                </a>
+
+                <!-- Card 5: Composer -->
+                <a href="roadmaps/composer-switcher/index.html" class="dashboard-card">
+                    <div>
+                        <div class="card-header">
+                            <span class="card-icon">⚡</span>
+                            <h3 class="card-title">Composer Manager</h3>
+                        </div>
+                        <p class="card-desc">Switch PHP environments dynamically (PHP 7.1 to 8.2), configure shell aliases, manage legacy dependencies, and troubleshoot environments.</p>
+                    </div>
+                    <div class="card-footer">
+                        Explore Roadmap ➔
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀 6-Month Interactive Task Planner – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🚀 Laravel Roadmap</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="deep-dive-laravel.html">
+                        <span class="icon">🧠</span> Laravel Deep Dive
+                    </a>
+                </li>
+                <li>
+                    <a href="phase1-laravel.html">
+                        <span class="icon">🧑‍💻</span> Phase 1: Master Laravel
+                    </a>
+                </li>
+                <li>
+                    <a href="phase2-backend.html">
+                        <span class="icon">⚙️</span> Phase 2: Backend Engineer
+                    </a>
+                </li>
+                <li>
+                    <a href="phase3-aws.html">
+                        <span class="icon">☁️</span> Phase 3: Cloud (AWS)
+                    </a>
+                </li>
+                <li>
+                    <a href="phase4-system-design.html">
+                        <span class="icon">🏗️</span> Phase 4: System Design
+                    </a>
+                </li>
+                <li>
+                    <a href="phase5-ai.html">
+                        <span class="icon">🤖</span> Phase 5: AI Integration
+                    </a>
+                </li>
+                <li>
+                    <a href="phase6-frontend.html">
+                        <span class="icon">🎨</span> Phase 6: Frontend
+                    </a>
+                </li>
+                <li>
+                    <a href="capstone.html">
+                        <span class="icon">📦</span> Capstone Project
+                    </a>
+                </li>
+                <li>
+                    <a href="priority.html">
+                        <span class="icon">🎯</span> Priority Order
+                    </a>
+                </li>
+
+                <li>
+                    <a href="career.html">
+                        <span class="icon">💭</span> Career Goals
+                    </a>
+                </li>
+                <li>
+                    <a href="plan-6-month.html" class="active">
+                        <span class="icon">📅</span> 6-Month Plan
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Laravel Developer to Senior</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>📅 6-Month Actionable Daily Task Planner</h2>
+            <p>Track your daily progress and complete tasks systematically. Each task below lists **exactly what to do** step-by-step.</p>
+
+            <!-- Progress Tracker -->
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span class="progress-title-text">Learning Path Completion</span>
+                    <div>
+                        <span class="progress-percent" id="progress-percent">0%</span>
+                        <button class="btn-reset" id="btn-reset" style="margin-left: 1rem;">Reset Progress</button>
+                    </div>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- Month 1 -->
+            <div class="accordion-item open">
+                <div class="accordion-header">
+                    <span class="accordion-title">🧑‍💻 Month 1: Advanced Laravel, Service Container &amp; Horizon</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="task-week-title">Week 1: Service Container &amp; Bindings</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m1-w1-1">
+                            <label for="task-m1-w1-1">
+                                <strong>Day 1-2: Create custom Service Provider &amp; Singleton.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Run <code>php artisan make:provider PaymentServiceProvider</code>.<br>
+                                    2. Create interface <code>App\Contracts\PaymentGateway</code> and concrete class <code>App\Services\StripePaymentGateway</code>.<br>
+                                    3. In the provider's <code>register()</code>, bind it: <code>$this->app->singleton(PaymentGateway::class, StripePaymentGateway::class)</code>.<br>
+                                    4. Resolve in a Controller and assert that consecutive resolutions return the exact same instance ID.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m1-w1-2">
+                            <label for="task-m1-w1-2">
+                                <strong>Day 3-4: Interface-to-implementation &amp; Constructor injection.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Build an interface <code>App\Contracts\LogService</code> with a <code>log(string $message)</code> function.<br>
+                                    2. Create <code>App\Services\FileLogService</code> implementing it.<br>
+                                    3. Declare a controller <code>OrderController</code> injecting <code>LogService</code> in its constructor.<br>
+                                    4. Verify that calling the controller routes logs to <code>storage/logs/laravel.log</code> automatically.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m1-w1-3">
+                            <label for="task-m1-w1-3">
+                                <strong>Day 5: Contextual bindings.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create a second concrete class <code>PayPalPaymentGateway</code> implementing <code>PaymentGateway</code>.<br>
+                                    2. Configure the provider to give <code>StripePaymentGateway</code> to <code>OrderController</code>, but <code>PayPalPaymentGateway</code> to <code>SubscriptionController</code> using <code>$this->app->when(...)->needs(...)->give(...)</code>.<br>
+                                    3. Test both controllers to confirm they receive the correct instance.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 2: Queue Topologies &amp; Horizon</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m1-w2-1">
+                            <label for="task-m1-w2-1">
+                                <strong>Day 1-2: Create Chained and Batched Jobs.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create three queued jobs: <code>ProcessPayment</code>, <code>UpdateInventory</code>, <code>SendOrderEmail</code>.<br>
+                                    2. Write a controller action that dispatches them as a chain: <code>Bus::chain([...])->dispatch()</code>.<br>
+                                    3. Write a second action that dispatches a batch of email jobs: <code>Bus::batch([...])->dispatch()</code>.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m1-w2-2">
+                            <label for="task-m1-w2-2">
+                                <strong>Day 3-4: Install and configure Laravel Horizon.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Install Horizon via Composer: <code>composer require laravel/horizon</code>.<br>
+                                    2. Publish assets: <code>php artisan horizon:install</code>.<br>
+                                    3. Configure <code>config/horizon.php</code> to define three queues (<code>high</code>, <code>default</code>, <code>low</code>) and supervisor rules.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m1-w2-3">
+                            <label for="task-m1-w2-3">
+                                <strong>Day 5: Horizon Auto-balancing configuration.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Set up supervisor auto-scaling with <code>auto</code> balancing configuration in <code>config/horizon.php</code>.<br>
+                                    2. Set <code>min_processes</code> to 1 and <code>max_processes</code> to 10.<br>
+                                    3. Dispatch 100 fake jobs to verify auto-balancing in the Horizon dashboard (<code>http://localhost/horizon</code>).
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 3: WebSockets &amp; Broadcast Events</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m1-w3-1">
+                            <label for="task-m1-w3-1">
+                                <strong>Day 1-3: Install and run Laravel Reverb.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Run <code>php artisan install:broadcasting</code> to install Laravel Reverb.<br>
+                                    2. Start the Reverb WebSocket server locally: <code>php artisan reverb:start</code>.<br>
+                                    3. Configure the frontend broadcasting connection parameters in <code>resources/js/bootstrap.js</code>.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m1-w3-2">
+                            <label for="task-m1-w3-2">
+                                <strong>Day 4-5: Broadcast Event Handlers.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create a broadcast event `App\Events\BidPlaced` implementing <code>ShouldBroadcast</code>.<br>
+                                    2. Define <code>broadcastOn()</code> to output a <code>PrivateChannel</code>.<br>
+                                    3. Setup auth rules in <code>routes/channels.php</code> to restrict channel access to authenticated members only.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 4: Eloquent Performance Tuning</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m1-w4-1">
+                            <label for="task-m1-w4-1">
+                                <strong>Day 1-2: Analyze and solve N+1 query leaks.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Enable query logging in local development.<br>
+                                    2. Write a test endpoint fetching 50 orders and loop through their related customer records. Detect the query duplication.<br>
+                                    3. Fix the leak by using eager loading: <code>Order::with('customer')->get()</code>.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m1-w4-2">
+                            <label for="task-m1-w4-2">
+                                <strong>Day 3-4: Complex Subqueries and select statements.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Build a query that fetches user profiles alongside a subquery calculating their total order values.<br>
+                                    2. Use <code>User::addSelect(['last_order_date' => Order::select('created_at')->...])->get()</code>.<br>
+                                    3. Assert that only 1 single SQL query is executed.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m1-w4-3">
+                            <label for="task-m1-w4-3">
+                                <strong>Day 5: Index tuning verification.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Set up a database index on a specific column (e.g. <code>status</code> index: <code>$table->index('status')</code>).<br>
+                                    2. Populate the database with 50,000 records.<br>
+                                    3. Measure query execution speeds before and after the index using database query profiles.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Month 2 -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span class="accordion-title">⚙️ Month 2: Test Automation (Pest) &amp; Containerization (Docker)</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="task-week-title">Week 5: Parallel Testing &amp; Pest</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m2-w5-1">
+                            <label for="task-m2-w5-1">
+                                <strong>Day 1-3: Migrate and Setup Pest PHP.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Install Pest via Composer: <code>composer require pestphp/pest --dev</code>.<br>
+                                    2. Convert existing PHPUnit test cases into the Pest syntax (using <code>test()</code> or <code>it()</code>).
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m2-w5-2">
+                            <label for="task-m2-w5-2">
+                                <strong>Day 4-5: Run Parallel Tests.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Execute Pest tests in parallel: <code>php artisan test --parallel</code>.<br>
+                                    2. Set up dynamic database hooks (<code>RefreshDatabase</code> or <code>LazyRefreshDatabase</code>) to ensure parallel runners do not cross-read database records.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 6: Fake APIs &amp; HTTP Client</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m2-w6-1">
+                            <label for="task-m2-w6-1">
+                                <strong>Day 1-3: Implement external API Integrations.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create a service <code>App\Services\StripeService</code>.<br>
+                                    2. Write code that communicates with the Stripe API using Laravel's <code>Http::post()</code> client.<br>
+                                    3. Implement fallback logic on failures.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m2-w6-2">
+                            <label for="task-m2-w6-2">
+                                <strong>Day 4-5: API request mocking.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Write unit tests for <code>StripeService</code>.<br>
+                                    2. Use <code>Http::fake(['api.stripe.com/*' => Http::response([...], 200)])</code> to stub payment successes and failures.<br>
+                                    3. Assert correct response handling on status code 500.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 7: Local Docker Compose environments</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m2-w7-1">
+                            <label for="task-m2-w7-1">
+                                <strong>Day 1-2: Write custom Dockerfile.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create a custom <code>Dockerfile</code> using the <code>php:8.3-fpm</code> base image.<br>
+                                    2. Add commands installing system dependencies, zip, curl, and PHP extension modules (pdo_mysql, redis, bcmath).
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m2-w7-2">
+                            <label for="task-m2-w7-2">
+                                <strong>Day 3-5: Docker Compose routing.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Write a <code>docker-compose.yml</code> linking service containers: <code>app</code> (PHP-FPM), <code>web</code> (Nginx), <code>db</code> (MySQL), and <code>cache</code> (Redis).<br>
+                                    2. Verify you can run composer commands and access the app locally via Nginx at <code>http://localhost</code>.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 8: Multi-Stage Production Builds</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m2-w8-1">
+                            <label for="task-m2-w8-1">
+                                <strong>Day 1-3: Multi-stage builds configuration.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Revise the <code>Dockerfile</code> into stages: a builder stage running <code>composer install --no-dev</code> and compiling assets, and a clean runtime stage holding only PHP and production distributions.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m2-w8-2">
+                            <label for="task-m2-w8-2">
+                                <strong>Day 4-5: Container image optimization.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Build the final production image and measure file size differences.<br>
+                                    2. Set up Nginx container configurations caching static assets and compressing payloads.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Month 3 -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span class="accordion-title">☁️ Month 3: Cloud Architectures (AWS) &amp; Automated CI/CD Pipelines</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="task-week-title">Week 9: AWS EC2 Server &amp; RDS Databases</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m3-w9-1">
+                            <label for="task-m3-w9-1">
+                                <strong>Day 1-3: Provision EC2 Virtual Servers.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Connect to AWS Management Console. Launch an Amazon Linux 2 EC2 instance.<br>
+                                    2. Set up a secure SSH key pair.<br>
+                                    3. Configure Security Groups allowing port 22 (SSH), 80 (HTTP), and 443 (HTTPS).
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m3-w9-2">
+                            <label for="task-m3-w9-2">
+                                <strong>Day 4-5: RDS MySQL database setup.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Provision a managed RDS MySQL instance.<br>
+                                    2. Adjust VPC security groups allowing EC2 inbound connections only.<br>
+                                    3. Connect and migrate your database schemas.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 10: Object Storage &amp; Asset CDNs</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m3-w10-1">
+                            <label for="task-m3-w10-1">
+                                <strong>Day 1-2: AWS S3 integration.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create an S3 Bucket.<br>
+                                    2. Configure your Laravel `.env` files with S3 credentials and set the default driver: <code>FILESYSTEM_DISK=s3</code>.<br>
+                                    3. Test uploading files from your app controller.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m3-w10-2">
+                            <label for="task-m3-w10-2">
+                                <strong>Day 3-5: CloudFront CDN configuration.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create a CloudFront Distribution with the S3 bucket as its origin.<br>
+                                    2. Set cache behaviors to serve assets over HTTPS globally.<br>
+                                    3. Map the S3 links in Laravel to use the CloudFront host domain.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 11: Route 53 DNS &amp; Certificate Authority</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m3-w11-1">
+                            <label for="task-m3-w11-1">
+                                <strong>Day 1-3: Custom Domain Mapping.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Register a domain or configure a subdomain.<br>
+                                    2. Create a Hosted Zone in Route 53.<br>
+                                    3. Define aliases and CNAME records pointing to your EC2 load balancer and CloudFront endpoints.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m3-w11-2">
+                            <label for="task-m3-w11-2">
+                                <strong>Day 4-5: ACM SSL binding.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Request a free SSL certificate in AWS Certificate Manager (ACM).<br>
+                                    2. Authenticate using DNS verification.<br>
+                                    3. Attach the certificate to the CloudFront distribution or EC2 Nginx configuration.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 12: GitHub Actions Automated Deployments</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m3-w12-1">
+                            <label for="task-m3-w12-1">
+                                <strong>Day 1-3: Quality gate setup.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create <code>.github/workflows/ci.yml</code>.<br>
+                                    2. Define jobs executing code styles via Pint, type-check analysis via Larastan, and unit tests via Pest.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m3-w12-2">
+                            <label for="task-m3-w12-2">
+                                <strong>Day 4-5: CD automated deployments.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Setup automated server updates.<br>
+                                    2. Configure the workflow to compile assets, build Docker images, push them to AWS ECR, and update the EC2 instances when commits land on <code>main</code>.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Month 4 -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span class="accordion-title">🏗️ Month 4: System Design, Cache topologies &amp; Scale</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="task-week-title">Week 13: Caching Patterns &amp; Custom Middlewares</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m4-w13-1">
+                            <label for="task-m4-w13-1">
+                                <strong>Day 1-3: Cache-Aside pattern implementation.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Build a repository layer querying Redis first, executing database fallbacks on misses, and saving the values back in Redis.<br>
+                                    2. Add model observers that clear specific cache tags on updates.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m4-w13-2">
+                            <label for="task-m4-w13-2">
+                                <strong>Day 4-5: Custom Token Bucket Rate Limiting.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Build a middleware storing bucket states (tokens, timestamp) in Redis.<br>
+                                    2. Reject requests with HTTP 429 once token limits are exceeded.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 14: Multi-node database replication</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m4-w14-1">
+                            <label for="task-m4-w14-1">
+                                <strong>Day 1-3: Set up MySQL Primary-Replica containers.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create two database containers.<br>
+                                    2. Configure master binary logging in the Primary, and configure read/slave configurations on the Replica.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m4-w14-2">
+                            <label for="task-m4-w14-2">
+                                <strong>Day 4-5: Laravel replication configurations.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Modify <code>config/database.php</code> to add <code>read</code> and <code>write</code> host arrays.<br>
+                                    2. Run database queries and verify writes route to the primary and reads route to the replica.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 15: Database Replica Lag Mitigation</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m4-w15-1">
+                            <label for="task-m4-w15-1">
+                                <strong>Day 1-3: Simulate database replication lag.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Add a sleep hook or database delay in the replica container.<br>
+                                    2. Verify that reading updated data immediately after writing it causes stale query returns.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m4-w15-2">
+                            <label for="task-m4-w15-2">
+                                <strong>Day 4-5: Eloquent database sticky configuration.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Enable the <code>sticky</code> configuration option in <code>config/database.php</code>.<br>
+                                    2. Verify that once a write operation occurs during a request lifecycle, Laravel routes all subsequent reads in that request to the primary connection.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 16: Decoupled message processing</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m4-w16-1">
+                            <label for="task-m4-w16-1">
+                                <strong>Day 1-3: Integrate RabbitMQ message broker.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Set up a RabbitMQ container.<br>
+                                    2. Configure the broker with queues, exchanges, and routes using the AMQP library.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m4-w16-2">
+                            <label for="task-m4-w16-2">
+                                <strong>Day 4-5: Console commands listeners.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Write a publisher command sending messages to RabbitMQ.<br>
+                                    2. Write a daemon CLI listener receiving and processing messages in parallel.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Month 5 -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span class="accordion-title">🎨 Month 5: Modern SPAs (React) &amp; Security Handshakes</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="task-week-title">Week 17: React SPAs &amp; Vite Integration</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m5-w17-1">
+                            <label for="task-m5-w17-1">
+                                <strong>Day 1-3: Bootstrap Vite + TS + Router.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Run <code>npm create vite@latest frontend -- --template react-ts</code>.<br>
+                                    2. Set up React Router DOM routes for Login, Dashboard, and User Settings.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m5-w17-2">
+                            <label for="task-m5-w17-2">
+                                <strong>Day 4-5: API connection handshakes.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Build Axios or Fetch service wrappers pointing to the local Laravel backend, handling base API URLs.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 18: Stateful SPA cookie verification</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m5-w18-1">
+                            <label for="task-m5-w18-1">
+                                <strong>Day 1-3: Configure Laravel Sanctum stateful auth.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Set <code>SANCTUM_STATEFUL_DOMAINS</code> in the `.env` file.<br>
+                                    2. Add the Sanctum middleware to the API group in <code>bootstrap/app.php</code>.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m5-w18-2">
+                            <label for="task-m5-w18-2">
+                                <strong>Day 4-5: CSRF Cookie handshakes.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Build a React login form.<br>
+                                    2. Before posting credentials, fetch the CSRF cookie endpoint <code>/sanctum/csrf-cookie</code>.<br>
+                                    3. Post data, store authentication session cookies.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 19: UI State management</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m5-w19-1">
+                            <label for="task-m5-w19-1">
+                                <strong>Day 1-3: Setup Zustand stores.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Install Zustand: <code>npm install zustand</code>.<br>
+                                    2. Create a <code>useAuthStore</code> managing login states and user profile records.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m5-w19-2">
+                            <label for="task-m5-w19-2">
+                                <strong>Day 4-5: Orchestrate request loader states.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Add loader elements to list widgets.<br>
+                                    2. Bind states to boolean flags (e.g. <code>isLoading</code>) in the Zustand store during Axios actions.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 20: Real-time Presence WebSockets</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m5-w20-1">
+                            <label for="task-m5-w20-1">
+                                <strong>Day 1-3: Configure Laravel Echo in React.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Install Echo and Socket.io-client: <code>npm install laravel-echo socket.io-client</code>.<br>
+                                    2. Configure the instance mapping to Reverb port configurations.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m5-w20-2">
+                            <label for="task-m5-w20-2">
+                                <strong>Day 4-5: Presence channel listeners.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Subscribe to a private presence channel: <code>Echo.join('room.1').here(...)</code>.<br>
+                                    2. Display active online user profiles and typing states in real-time.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Month 6 -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span class="accordion-title">🤖 Month 6: Vector Search, AI agents &amp; Capstone Project</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="task-week-title">Week 21: Database Vector Storage</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m6-w21-1">
+                            <label for="task-m6-w21-1">
+                                <strong>Day 1-3: Install pgvector extension.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Run migration adding the pgvector extension: <code>DB::statement('CREATE EXTENSION IF NOT EXISTS vector')</code>.<br>
+                                    2. Define tables with vector dimensions (e.g. <code>vector(1536)</code>).
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m6-w21-2">
+                            <label for="task-m6-w21-2">
+                                <strong>Day 4-5: Convert and save embeddings.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create a text parsing command.<br>
+                                    2. Chunk text, send chunks to OpenAI/Gemini Embeddings APIs, and save returned float arrays inside database tables.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 22: RAG pipelines &amp; Prompts engineering</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m6-w22-1">
+                            <label for="task-m6-w22-1">
+                                <strong>Day 1-3: Cosine similarity query.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Build a query calculating cosine distance between query embeddings and document embeddings: <code>orderByRaw('embeddings &lt;=&gt; ?')</code>.<br>
+                                    2. Return the top 3 matches.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m6-w22-2">
+                            <label for="task-m6-w22-2">
+                                <strong>Day 4-5: Prompts injection.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Ingest matched text chunks into the system instruction prompt.<br>
+                                    2. Query the chat model to formulate answers constrained by the retrieved data.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 23: Agentic API Function Calling</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m6-w23-1">
+                            <label for="task-m6-w23-1">
+                                <strong>Day 1-3: Define structured tool schemes.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create tool definitions describing parameters and descriptions of your endpoints (e.g. <code>check_order_status</code> taking <code>order_id</code>).
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m6-w23-2">
+                            <label for="task-m6-w23-2">
+                                <strong>Day 4-5: API dispatcher integrations.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Send tool bindings in the model query.<br>
+                                    2. If the model output indicates a function call, route the request to your local controller, and pass the results back to LLM.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <div class="task-week-title">Week 24: SaaS Deployment &amp; Audit logging</div>
+                    <ul class="task-list-check">
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m6-w24-1">
+                            <label for="task-m6-w24-1">
+                                <strong>Day 1-3: Stripe webhooks integration.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Create webhooks handling subscription charge updates.<br>
+                                    2. Sync tenant subscription active parameters.
+                                </span>
+                            </label>
+                        </li>
+                        <li class="task-item-check">
+                            <input type="checkbox" id="task-m6-w24-2">
+                            <label for="task-m6-w24-2">
+                                <strong>Day 4-5: Compliance audit trail &amp; Production launch.</strong><br>
+                                <span class="step-desc" style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 0.25rem;">
+                                    1. Build system audit trail middleware.<br>
+                                    2. Deploy the full stack to AWS EC2 or ECS.
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== JAVASCRIPT STATE ENGINE ===== -->
+    <script>
+        (function () {
+            // --- Collapsible Accordion logic ---
+            const headers = document.querySelectorAll('.accordion-header');
+            headers.forEach(header => {
+                header.addEventListener('click', function () {
+                    const item = this.parentElement;
+                    item.classList.toggle('open');
+                });
+            });
+
+            // --- State persistence and progress bar logic ---
+            const checkboxes = document.querySelectorAll('.task-item-check input[type="checkbox"]');
+            const totalCount = checkboxes.length;
+            const progressPercentEl = document.getElementById('progress-percent');
+            const progressBarFillEl = document.getElementById('progress-bar-fill');
+            const resetBtn = document.getElementById('btn-reset');
+
+            function updateProgress() {
+                let checkedCount = 0;
+                checkboxes.forEach(cb => {
+                    const item = cb.closest('.task-item-check');
+                    if (cb.checked) {
+                        checkedCount++;
+                        item.classList.add('completed');
+                    } else {
+                        item.classList.remove('completed');
+                    }
+                });
+
+                const percent = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+                progressPercentEl.textContent = `${percent}%`;
+                progressBarFillEl.style.width = `${percent}%`;
+            }
+
+            // Load values from localStorage
+            checkboxes.forEach(cb => {
+                const storedVal = localStorage.getItem(cb.id);
+                if (storedVal === 'true') {
+                    cb.checked = true;
+                } else {
+                    cb.checked = false;
+                }
+                
+                // Add event listener
+                cb.addEventListener('change', function () {
+                    localStorage.setItem(cb.id, this.checked);
+                    updateProgress();
+                });
+            });
+
+            // Initial calculation
+            updateProgress();
+
+            // Reset button handler
+            resetBtn.addEventListener('click', function () {
+                if (confirm('Are you sure you want to reset all progress? This will clear all checked tasks.')) {
+                    checkboxes.forEach(cb => {
+                        cb.checked = false;
+                        localStorage.removeItem(cb.id);
+                    });
+                    updateProgress();
+                }
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

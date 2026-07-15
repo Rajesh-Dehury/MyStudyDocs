@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀 Phase 3: Cloud (AWS) – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🚀 Laravel Roadmap</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="deep-dive-laravel.html">
+                        <span class="icon">🧠</span> Laravel Deep Dive
+                    </a>
+                </li>
+                <li>
+                    <a href="phase1-laravel.html">
+                        <span class="icon">🧑‍💻</span> Phase 1: Master Laravel
+                    </a>
+                </li>
+                <li>
+                    <a href="phase2-backend.html">
+                        <span class="icon">⚙️</span> Phase 2: Backend Engineer
+                    </a>
+                </li>
+                <li>
+                    <a href="phase3-aws.html" class="active">
+                        <span class="icon">☁️</span> Phase 3: Cloud (AWS)
+                    </a>
+                </li>
+                <li>
+                    <a href="phase4-system-design.html">
+                        <span class="icon">🏗️</span> Phase 4: System Design
+                    </a>
+                </li>
+                <li>
+                    <a href="phase5-ai.html">
+                        <span class="icon">🤖</span> Phase 5: AI Integration
+                    </a>
+                </li>
+                <li>
+                    <a href="phase6-frontend.html">
+                        <span class="icon">🎨</span> Phase 6: Frontend
+                    </a>
+                </li>
+                <li>
+                    <a href="capstone.html">
+                        <span class="icon">📦</span> Capstone Project
+                    </a>
+                </li>
+                <li>
+                    <a href="priority.html">
+                        <span class="icon">🎯</span> Priority Order
+                    </a>
+                </li>
+
+                <li>
+                    <a href="career.html">
+                        <span class="icon">💭</span> Career Goals
+                    </a>
+                </li>
+                <li>
+                    <a href="plan-6-month.html">
+                        <span class="icon">📅</span> 6-Month Plan
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Laravel Developer to Senior</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>☁️ Phase 3: Cloud (AWS)</h2>
+            <p>Learn to deploy, operate, and scale your applications. <strong>Choose AWS</strong> as your primary cloud provider.</p>
+
+            <h3>Focus on:</h3>
+            <ul>
+                <li><strong>EC2</strong> – virtual servers and instance management</li>
+                <li><strong>S3</strong> – object storage (file uploads, backups, asset host)</li>
+                <li><strong>RDS</strong> – managed database deployment &amp; replication</li>
+                <li><strong>IAM</strong> – identity access roles, policies, and permissions</li>
+                <li><strong>CloudFront</strong> – CDN for caching static assets and API payloads</li>
+                <li><strong>Route 53</strong> – DNS records, alias records, routing policies</li>
+                <li><strong>ECS / EKS</strong> – container orchestration for Docker containers</li>
+                <li><strong>Lambda</strong> – serverless functions and event-driven computing</li>
+            </ul>
+
+            <h3>Projects to build:</h3>
+            
+            <div class="project-card">
+                <div class="project-title">☁️ 1. Highly Available AWS Production Cluster</div>
+                <p class="project-desc">Deploy your containerized Laravel application onto AWS with scalable database clusters, high availability, and CDN caching.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">AWS EC2 / ECS</span>
+                    <span class="tech-badge">AWS RDS MySQL</span>
+                    <span class="tech-badge">AWS S3</span>
+                    <span class="tech-badge">AWS CloudFront</span>
+                    <span class="tech-badge">AWS Route 53</span>
+                </div>
+                <strong>What to do:</strong>
+                <ul class="project-steps">
+                    <li>Launch and configure an EC2 instance or ECS Fargate cluster to run and scale the Laravel application.</li>
+                    <li>Provision an RDS MySQL database with Multi-AZ deployment for failover capabilities.</li>
+                    <li>Configure AWS S3 for object storage and integrate Laravel's filesystem driver to upload files directly.</li>
+                    <li>Set up a CloudFront distribution pointing to your S3 bucket and EC2 instance to serve static assets and media over HTTPS globally.</li>
+                    <li>Configure domain mapping with Route 53 and configure SSL certificates using AWS Certificate Manager (ACM).</li>
+                </ul>
+                <div class="project-challenge">
+                    <strong>🧠 Senior Challenge:</strong> Achieve security clearance. Do not store AWS credentials (such as <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code>) in the environment file on the server. Instead, create and assign a secure IAM Instance Profile Role to the EC2/ECS instance that grants access to your RDS and S3 resources implicitly.
+                </div>
+            </div>
+
+            <!-- ===== CURATED RESOURCES ===== -->
+            <div class="resources-card">
+                <div class="resources-title">📚 Curated Resources to Learn</div>
+                <ul class="resources-list">
+                    <li>
+                        <a href="https://aws.amazon.com/training/" target="_blank">AWS Skill Builder</a>
+                        <span class="resource-desc">– Official learning path for AWS Certified Cloud Practitioner / Solutions Architect.</span>
+                    </li>
+                    <li>
+                        <a href="https://cantrill.io" target="_blank">Adrian Cantrill's AWS Architecture Courses</a>
+                        <span class="resource-desc">– Highly recommended, practical AWS courses for engineering roles.</span>
+                    </li>
+                    <li>
+                        <a href="https://vapor.laravel.com" target="_blank">Laravel Vapor documentation</a>
+                        <span class="resource-desc">– Learn how serverless deployments and scaling operate behind the scenes.</span>
+                    </li>
+                    <li>
+                        <a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs" target="_blank">Terraform AWS Provider docs</a>
+                        <span class="resource-desc">– Learn Infrastructure as Code (IaC) to script EC2, S3, and RDS setups.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="success">
+                🚀 Being able to deploy and operate your applications makes you <strong>much more valuable</strong>
+                to any team or client.
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

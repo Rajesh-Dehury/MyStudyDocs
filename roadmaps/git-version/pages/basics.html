@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐙 Git Basics – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐙 Git Version</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="basics.html" class="active">
+                        <span class="icon">⚙️</span> Git CLI Basics
+                    </a>
+                </li>
+                <li>
+                    <a href="branching.html">
+                        <span class="icon">🌿</span> Branch &amp; Rebase
+                    </a>
+                </li>
+                <li>
+                    <a href="remote.html">
+                        <span class="icon">🔗</span> Remote Repos
+                    </a>
+                </li>
+                <li>
+                    <a href="collaboration.html">
+                        <span class="icon">🐙</span> PR Collaboration
+                    </a>
+                </li>
+                <li>
+                    <a href="advanced.html">
+                        <span class="icon">🚀</span> Advanced Git
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Git Version Control Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>⚙️ Basic Git Commands</h2>
+            <p>Everyday commands you'll use to manage files locally.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Command</th><th>Explanation</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>git init</code></td><td>Initialize a new Git repository</td><td><code>git init</code></td></tr>
+                        <tr><td><code>git status</code></td><td>Show staging area status</td><td><code>git status</code></td></tr>
+                        <tr><td><code>git add &lt;file&gt;</code></td><td>Stage changes for the next commit</td><td><code>git add index.html</code> or <code>git add .</code></td></tr>
+                        <tr><td><code>git commit -m "msg"</code></td><td>Save staged changes to history</td><td><code>git commit -m "Update docs"</code></td></tr>
+                        <tr><td><code>git log</code></td><td>View commits history</td><td><code>git log --oneline</code></td></tr>
+                        <tr><td><code>git diff</code></td><td>Show unstaged files differences</td><td><code>git diff</code></td></tr>
+                        <tr><td><code>git diff --staged</code></td><td>Show differences in staged files</td><td><code>git diff --staged</code></td></tr>
+                        <tr><td><code>git reset &lt;file&gt;</code></td><td>Unstage a file, keeping local edits</td><td><code>git reset app.php</code></td></tr>
+                        <tr><td><code>git stash</code></td><td>Temporarily stash uncommitted changes</td><td><code>git stash</code> (restore via <code>git stash pop</code>)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note">
+                ℹ️ The <strong>Staging Area</strong> (the index) serves as a buffer between directory edits and official history commits. Organize your changes here first.
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

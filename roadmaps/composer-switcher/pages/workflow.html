@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚡ Switcher Workflows – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>⚡ Composer Manager</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="aliases.html">
+                        <span class="icon">🔀</span> CLI Switch Aliases
+                    </a>
+                </li>
+                <li>
+                    <a href="laravel57.html">
+                        <span class="icon">🧑‍💻</span> Laravel 5.7 Legacy
+                    </a>
+                </li>
+                <li>
+                    <a href="workflow.html" class="active">
+                        <span class="icon">🔄</span> Switcher Workflows
+                    </a>
+                </li>
+                <li>
+                    <a href="troubleshooting.html">
+                        <span class="icon">🔍</span> Troubleshooting
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">PHP Multi-Version Setup</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🔄 Multi-Version Workflows</h2>
+            <p>Guidelines for working on multiple PHP environments concurrently.</p>
+
+            <h3>For Legacy Laravel (PHP 7.1):</h3>
+            <pre><code># 1. Switch Active CLI Version
+php71
+
+# 2. Go to Legacy Workspace
+cd ~/projects/php71/legacy-app
+
+# 3. Launch Development Server
+php artisan serve</code></pre>
+
+            <h3>For Modern Laravel (PHP 8.2):</h3>
+            <pre><code># 1. Switch Active CLI Version
+php82
+
+# 2. Go to Modern Workspace
+cd ~/projects/php82/modern-app
+
+# 3. Launch Development Server
+php artisan serve</code></pre>
+
+            <div class="tip">
+                💡 Execute <code>phpc</code> at any time inside your terminal tabs to print the currently linked binary version and prevent runtime script collisions.
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

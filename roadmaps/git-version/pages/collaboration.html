@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐙 Git Collaboration &amp; Workflows – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐙 Git Version</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="basics.html">
+                        <span class="icon">⚙️</span> Git CLI Basics
+                    </a>
+                </li>
+                <li>
+                    <a href="branching.html">
+                        <span class="icon">🌿</span> Branch &amp; Rebase
+                    </a>
+                </li>
+                <li>
+                    <a href="remote.html">
+                        <span class="icon">🔗</span> Remote Repos
+                    </a>
+                </li>
+                <li>
+                    <a href="collaboration.html" class="active">
+                        <span class="icon">🐙</span> PR Collaboration
+                    </a>
+                </li>
+                <li>
+                    <a href="advanced.html">
+                        <span class="icon">🚀</span> Advanced Git
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Git Version Control Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🐙 GitHub Features</h2>
+            <p>GitHub adds collaboration capabilities, pull request validations, and project boards on top of raw Git structures.</p>
+            <ul>
+                <li><strong>Pull Requests (PRs)</strong>: Propose changes from a feature branch, solicit reviews, run checks, and merge.</li>
+                <li><strong>Actions</strong>: CI/CD automation pipelines that execute styling checks and unit tests on commit push events.</li>
+                <li><strong>Fork</strong>: Copy an external repository to your account to edit and prepare pull requests.</li>
+            </ul>
+
+            <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+            <h2>🔄 Typical Collaboration Workflow</h2>
+            
+            <h3>1. Fork and Clone</h3>
+            <pre><code># Fork on GitHub, then clone:
+git clone https://github.com/your-username/project.git
+cd project</code></pre>
+
+            <h3>2. Set Upstream Remote</h3>
+            <p>Bind the original repository as <code>upstream</code> to keep your fork synced:</p>
+            <pre><code>git remote add upstream https://github.com/original-owner/project.git</code></pre>
+
+            <h3>3. Create a Feature Branch</h3>
+            <pre><code>git checkout -b fix-login-routing</code></pre>
+
+            <h3>4. Commit and Push</h3>
+            <pre><code>git add .
+git commit -m "Fix login route collision"
+git push origin fix-login-routing</code></pre>
+
+            <h3>5. Open a Pull Request</h3>
+            <p>Go to the original repository on GitHub, click "Compare &amp; Pull Request", fill out description logs, and submit.</p>
+        </section>
+    </main>
+
+</body>
+
+</html>
