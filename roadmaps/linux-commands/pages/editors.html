@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐧 Editors &amp; Utility Tools – Linux Commands</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐧 Linux Commands</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="file-dir.html">
+                        <span class="icon">📁</span> File &amp; Directory
+                    </a>
+                </li>
+                <li>
+                    <a href="text-processing.html">
+                        <span class="icon">🔍</span> Text &amp; Search
+                    </a>
+                </li>
+                <li>
+                    <a href="editors.html" class="active">
+                        <span class="icon">📝</span> Editors &amp; Tools
+                    </a>
+                </li>
+                <li>
+                    <a href="permissions.html">
+                        <span class="icon">🔒</span> Permissions
+                    </a>
+                </li>
+                <li>
+                    <a href="sys-info.html">
+                        <span class="icon">⚙️</span> System &amp; Processes
+                    </a>
+                </li>
+                <li>
+                    <a href="networking.html">
+                        <span class="icon">🌐</span> Network &amp; Transfer
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Linux Essentials Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>📝 Text Editors &amp; Utility Tools</h2>
+            <p>Learn how to edit files directly inside the terminal and use shell utility tools for task scheduling, session persistence, and file compression.</p>
+
+            <h3>✍️ 1. Command-Line Text Editors</h3>
+            <p>When working on remote servers, GUI editors aren't available. You must master at least one terminal-based text editor.</p>
+
+            <h4>🟢 Nano: Simple and Intuitive</h4>
+            <p>Nano is straightforward, displaying key combinations at the bottom of the screen. Note that <code>^</code> represents the <code>Ctrl</code> key.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Shortcut</th>
+                            <th>Explanation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Open/Create File</strong></td>
+                            <td><code>nano filename.txt</code></td>
+                            <td>Opens or creates the specified file.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Save File</strong></td>
+                            <td><code>Ctrl + O</code> (WriteOut)</td>
+                            <td>Saves changes without exiting (press Enter to confirm filename).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exit Editor</strong></td>
+                            <td><code>Ctrl + X</code></td>
+                            <td>Exits nano. Prompts to save if there are unsaved changes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Search Text</strong></td>
+                            <td><code>Ctrl + W</code> (Where Is)</td>
+                            <td>Search for a specific string inside the document.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>🔵 Vim: Extremely Powerful &amp; Modal</h4>
+            <p>Vim operates in different <strong>modes</strong>. By default, it starts in <strong>Normal Mode</strong> (for commands/navigation). You must switch modes to edit text.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mode / Action</th>
+                            <th>Command / Key</th>
+                            <th>Explanation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Enter Insert Mode</strong></td>
+                            <td>Press <code>i</code></td>
+                            <td>Allows you to type and edit text normally.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Return to Normal Mode</strong></td>
+                            <td>Press <code>Esc</code></td>
+                            <td>Exits insert mode back to navigation/command mode.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Save Changes</strong></td>
+                            <td>Type <code>:w</code> and press Enter</td>
+                            <td>Writes (saves) the file.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exit Vim</strong></td>
+                            <td>Type <code>:q</code> and press Enter</td>
+                            <td>Quits vim (fails if there are unsaved edits).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Save &amp; Exit</strong></td>
+                            <td>Type <code>:wq</code> or <code>:x</code></td>
+                            <td>Saves changes and exits the editor.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Force Exit (Discard)</strong></td>
+                            <td>Type <code>:q!</code> and press Enter</td>
+                            <td>Quits vim, discarding all unsaved modifications.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Search String</strong></td>
+                            <td>Type <code>/pattern</code> (in Normal Mode)</td>
+                            <td>Finds the pattern. Press <code>n</code> for next match, <code>N</code> for previous.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tip">
+                💡 <strong>Vim Survival Rule:</strong> If you get stuck inside Vim and don't know what to do, press <code>Esc</code> multiple times, then type <code>:q!</code> and press Enter to safely escape without saving.
+            </div>
+
+            <h3>📦 2. File Compression &amp; Archiving</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>tar</code></td>
+                            <td>Tape Archive - bundle multiple files/folders into a single archive file.</td>
+                            <td>
+                                <code>tar -cvf archive.tar folder/</code> (create archive)<br>
+                                <code>tar -xvf archive.tar</code> (extract archive)<br>
+                                <code>tar -czvf archive.tar.gz folder/</code> (create gzip compressed archive)<br>
+                                <code>tar -xzvf archive.tar.gz</code> (extract gzip compressed archive)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>zip</code> / <code>unzip</code></td>
+                            <td>Standard zip compression utility commands.</td>
+                            <td>
+                                <code>zip -r project.zip directory/</code> (compress recursively)<br>
+                                <code>unzip project.zip</code> (extract contents)
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🕰️ 3. Session Persistence &amp; Scheduling</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>tmux</code></td>
+                            <td>Terminal Multiplexer. Keeps terminal sessions running in the background if connection drops.</td>
+                            <td>
+                                <code>tmux new -s build-session</code> (start named session)<br>
+                                <code>tmux attach -t build-session</code> (reattach to session)<br>
+                                <em>Use <code>Ctrl+B</code> then <code>D</code> to detach safely.</em>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>nohup</code></td>
+                            <td>No Hang Up - runs a script/command in the background that survives session disconnect.</td>
+                            <td><code>nohup php artisan queue:work &gt; queue.log 2&gt;&amp;1 &amp;</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>crontab</code></td>
+                            <td>Schedule cron jobs to run scripts automatically at set intervals.</td>
+                            <td>
+                                <code>crontab -l</code> (list scheduled jobs)<br>
+                                <code>crontab -e</code> (edit schedule configuration)
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>⚙️ 4. Shell History &amp; Shortcuts</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>history</code></td>
+                            <td>Print a list of previously executed commands.</td>
+                            <td>
+                                <code>history</code><br>
+                                <code>history | grep "docker"</code> (search command history)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>alias</code></td>
+                            <td>Define command-line shortcuts.</td>
+                            <td>
+                                <code>alias gs="git status"</code><br>
+                                <code>alias ll="ls -laht"</code>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

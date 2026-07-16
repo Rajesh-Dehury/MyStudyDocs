@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐧 Linux Commands Roadmap – 5 Years to Senior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐧 Linux Commands</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="index.html" class="active">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="pages/file-dir.html">
+                        <span class="icon">📁</span> File &amp; Directory
+                    </a>
+                </li>
+                <li>
+                    <a href="pages/text-processing.html">
+                        <span class="icon">🔍</span> Text &amp; Search
+                    </a>
+                </li>
+                <li>
+                    <a href="pages/editors.html">
+                        <span class="icon">📝</span> Editors &amp; Tools
+                    </a>
+                </li>
+                <li>
+                    <a href="pages/permissions.html">
+                        <span class="icon">🔒</span> Permissions
+                    </a>
+                </li>
+                <li>
+                    <a href="pages/sys-info.html">
+                        <span class="icon">⚙️</span> System &amp; Processes
+                    </a>
+                </li>
+                <li>
+                    <a href="pages/networking.html">
+                        <span class="icon">🌐</span> Network &amp; Transfer
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Linux Essentials Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🐧 Linux Command Line Essentials</h2>
+            <p>
+                As an enterprise developer, working with Linux command line tools is a daily requirement. Whether you are SSHing into a production server, managing local Docker containers, configuring automation pipelines, or diagnosing systems, proficiency in shell operations is essential.
+            </p>
+            <p>
+                This roadmap covers critical topics, including file manipulation, file search, text filtering/parsing, access controls, process analysis, and troubleshooting network sockets.
+            </p>
+            <div class="tip">
+                💡 <strong>Pro Tip:</strong> Invest time in mastering CLI utilities. Speed up your workflow by combining simple commands with pipelines (<code>|</code>) and input/output redirections (<code>&gt;</code>, <code>&gt;&gt;</code>).
+            </div>
+            
+            <h3>📦 Study Modules</h3>
+            <div class="project-card">
+                <div class="project-title">📁 File &amp; Directory Operations</div>
+                <p class="project-desc">Learn commands for navigating the tree (<code>cd</code>, <code>pwd</code>), managing directories (<code>mkdir</code>, <code>rmdir</code>), listing structures (<code>ls</code>, <code>tree</code>), moving/copying (<code>mv</code>, <code>cp</code>), deleting (<code>rm</code>), and searching (<code>find</code>, <code>locate</code>).</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">🔍 Text Processing &amp; Pattern Matching</div>
+                <p class="project-desc">Read and process files using <code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>. Match patterns using <code>grep</code>, perform stream edits using <code>sed</code>, and manipulate structured logs with <code>awk</code>.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">📝 Text Editors &amp; Utility Tools</div>
+                <p class="project-desc">Master terminal-based text editors (<code>nano</code>, <code>vim</code>), archiving/compression (<code>tar</code>, <code>zip</code>), session management (<code>tmux</code>, <code>nohup</code>), and background scheduling (<code>crontab</code>).</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">🔒 User Access &amp; Permissions Management</div>
+                <p class="project-desc">Configure file systems with read, write, execute rights (<code>chmod</code>), alter file/folder ownership (<code>chown</code>), configure default masks (<code>umask</code>), and gain superuser rights (<code>sudo</code>).</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">⚙️ System Auditing &amp; Process Monitoring</div>
+                <p class="project-desc">Monitor hardware stats (<code>df</code>, <code>du</code>, <code>free</code>), view running processes (<code>ps</code>, <code>top</code>, <code>htop</code>), handle signals (<code>kill</code>, <code>killall</code>), and manage system services (<code>systemctl</code>, <code>journalctl</code>).</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">🌐 Network Diagnosis &amp; Transfer Protocols</div>
+                <p class="project-desc">Fetch and download resources (<code>curl</code>, <code>wget</code>), diagnose connection paths (<code>ping</code>, <code>traceroute</code>), inspect sockets (<code>netstat</code>, <code>ss</code>), and secure remote logins/file copies (<code>ssh</code>, <code>scp</code>, <code>rsync</code>).</p>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

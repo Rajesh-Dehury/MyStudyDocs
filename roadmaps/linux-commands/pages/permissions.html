@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐧 User Permissions &amp; Access Controls – Linux Commands</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐧 Linux Commands</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="file-dir.html">
+                        <span class="icon">📁</span> File &amp; Directory
+                    </a>
+                </li>
+                <li>
+                    <a href="text-processing.html">
+                        <span class="icon">🔍</span> Text &amp; Search
+                    </a>
+                </li>
+                <li>
+                    <a href="editors.html">
+                        <span class="icon">📝</span> Editors &amp; Tools
+                    </a>
+                </li>
+                <li>
+                    <a href="permissions.html" class="active">
+                        <span class="icon">🔒</span> Permissions
+                    </a>
+                </li>
+                <li>
+                    <a href="sys-info.html">
+                        <span class="icon">⚙️</span> System &amp; Processes
+                    </a>
+                </li>
+                <li>
+                    <a href="networking.html">
+                        <span class="icon">🌐</span> Network &amp; Transfer
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Linux Essentials Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>🔒 User Access &amp; Permissions Management</h2>
+            <p>Understand the Linux file permissions model and learn how to manage access rights and ownership on local directories and files.</p>
+
+            <h3>🧩 1. The Permissions Model</h3>
+            <p>Every file and directory has 3 sets of permissions: <strong>User (u)</strong>, <strong>Group (g)</strong>, and <strong>Others (o)</strong>. Each set contains rights for:</p>
+            <ul>
+                <li><strong>Read (r / 4)</strong>: Read file contents, or list directory contents.</li>
+                <li><strong>Write (w / 2)</strong>: Modify file contents, or create/delete files inside a directory.</li>
+                <li><strong>Execute (x / 1)</strong>: Run a file as an executable, or enter a directory (<code>cd</code>).</li>
+            </ul>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Octal Number</th>
+                            <th>Symbolic Style</th>
+                            <th>Permission Description</th>
+                            <th>Common Application</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>777</code></td>
+                            <td><code>rwxrwxrwx</code></td>
+                            <td>Everyone has full read, write, and execute permissions.</td>
+                            <td><strong>Caution:</strong> Security risk. Avoid in production!</td>
+                        </tr>
+                        <tr>
+                            <td><code>755</code></td>
+                            <td><code>rwxr-xr-x</code></td>
+                            <td>Owner has full rights; Group &amp; Others can read and execute.</td>
+                            <td>Standard directory permission (e.g. <code>public/</code> folder).</td>
+                        </tr>
+                        <tr>
+                            <td><code>644</code></td>
+                            <td><code>rw-r--r--</code></td>
+                            <td>Owner can read &amp; write; Group &amp; Others can only read.</td>
+                            <td>Standard file permission (e.g. <code>index.php</code>, <code>style.css</code>).</td>
+                        </tr>
+                        <tr>
+                            <td><code>600</code></td>
+                            <td><code>rw-------</code></td>
+                            <td>Only owner can read &amp; write. Group &amp; Others blocked.</td>
+                            <td>Sensitive configuration files (e.g. <code>.env</code>, <code>id_rsa</code> keys).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🛠️ 2. Modifying Permissions (chmod)</h3>
+            <p>The <code>chmod</code> (change mode) command modifies file and folder read/write/execute properties.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Style</th>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2"><strong>Numeric (Octal)</strong></td>
+                            <td><code>chmod 755 script.sh</code></td>
+                            <td>Give owner execute privileges, and others read/execute privileges.</td>
+                        </tr>
+                        <tr>
+                            <td><code>chmod 600 .env</code></td>
+                            <td>Restrict access to the owner only (highly recommended for Laravel configuration files).</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3"><strong>Symbolic</strong></td>
+                            <td><code>chmod +x run.sh</code></td>
+                            <td>Make the file executable for all users (adds <code>x</code>).</td>
+                        </tr>
+                        <tr>
+                            <td><code>chmod g-w file.txt</code></td>
+                            <td>Remove write permission (<code>w</code>) from the group (<code>g</code>).</td>
+                        </tr>
+                        <tr>
+                            <td><code>chmod -R 775 storage/</code></td>
+                            <td>Recursively (<code>-R</code>) set permissions to 775 for storage directories.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>👤 3. Changing Ownership (chown &amp; chgrp)</h3>
+            <p>Modify the user and group that own a file or directory.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>chown [user] [file]</code></td>
+                            <td>Change the file owner.</td>
+                            <td><code>chown deployer index.php</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>chown [user]:[group] [file]</code></td>
+                            <td>Change both the file owner and owning group at once.</td>
+                            <td><code>chown -R www-data:www-data storage bootstrap/cache</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>chgrp [group] [file]</code></td>
+                            <td>Change file group owner.</td>
+                            <td><code>chgrp www-data storage/logs/laravel.log</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note">
+                ℹ️ <strong>Web Server Permission Gotcha:</strong> When deploying web apps, the web server user (commonly <code>www-data</code>, <code>nginx</code>, or <code>apache</code>) must own or have write rights to storage, uploads, and cache directories: <code>chown -R www-data:www-data storage/</code>.
+            </div>
+
+            <h3>🔑 4. Privilege Elevation (sudo &amp; su)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>sudo [command]</code></td>
+                            <td>Execute a command with superuser (root) privileges.</td>
+                            <td><code>sudo systemctl restart nginx</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>sudo su</code></td>
+                            <td>Switch shell session to root user.</td>
+                            <td><code>sudo su</code> (exit by running <code>exit</code>)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

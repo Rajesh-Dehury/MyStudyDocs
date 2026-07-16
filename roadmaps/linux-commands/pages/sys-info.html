@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐧 System Auditing &amp; Process Monitoring – Linux Commands</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐧 Linux Commands</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="file-dir.html">
+                        <span class="icon">📁</span> File &amp; Directory
+                    </a>
+                </li>
+                <li>
+                    <a href="text-processing.html">
+                        <span class="icon">🔍</span> Text &amp; Search
+                    </a>
+                </li>
+                <li>
+                    <a href="editors.html">
+                        <span class="icon">📝</span> Editors &amp; Tools
+                    </a>
+                </li>
+                <li>
+                    <a href="permissions.html">
+                        <span class="icon">🔒</span> Permissions
+                    </a>
+                </li>
+                <li>
+                    <a href="sys-info.html" class="active">
+                        <span class="icon">⚙️</span> System &amp; Processes
+                    </a>
+                </li>
+                <li>
+                    <a href="networking.html">
+                        <span class="icon">🌐</span> Network &amp; Transfer
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Linux Essentials Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>⚙️ System Auditing &amp; Process Monitoring</h2>
+            <p>Commands to view system stats, monitor CPU/Memory, control active processes, and manage system services.</p>
+
+            <h3>💾 1. Disk &amp; Memory Auditing</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Common Options / Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>df</code></td>
+                            <td>Disk Free - report file system disk space usage.</td>
+                            <td><code>df -h</code> (display in gigabytes/megabytes)</td>
+                        </tr>
+                        <tr>
+                            <td><code>du</code></td>
+                            <td>Disk Usage - estimate space used by folders/files.</td>
+                            <td>
+                                <code>du -sh *</code> (summary size of each item in directory)<br>
+                                <code>du -sh /var/log</code> (total size of the log folder)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>free</code></td>
+                            <td>Display total, used, and free system RAM memory.</td>
+                            <td><code>free -h</code> (display memory in human-readable format)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tip">
+                💡 <strong>Cleanup Tip:</strong> If your server runs out of disk space, check where storage is leak-bloating using <code>du -sh /var/log/* | sort -h</code> to see the largest folders.
+            </div>
+
+            <h3>📊 2. Process Monitoring &amp; Signals</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Common Options / Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>ps</code></td>
+                            <td>Process Status - snapshot of current active processes.</td>
+                            <td>
+                                <code>ps aux</code> (shows all running processes for all users)<br>
+                                <code>ps aux | grep "php"</code> (find PHP processes)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>top</code></td>
+                            <td>Display live Linux processes, CPU, and RAM allocation.</td>
+                            <td><code>top</code> (exit by pressing <code>q</code>)</td>
+                        </tr>
+                        <tr>
+                            <td><code>htop</code></td>
+                            <td>Interactive, color-coded process viewer (requires installation).</td>
+                            <td><code>htop</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>kill [pid]</code></td>
+                            <td>Send a signal to terminate a process by its Process ID.</td>
+                            <td>
+                                <code>kill 1422</code> (soft terminate - SIGTERM)<br>
+                                <code>kill -9 1422</code> (force kill immediately - SIGKILL)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>killall [name]</code></td>
+                            <td>Terminate all processes matching a program name.</td>
+                            <td><code>killall php-fpm</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>🛠️ 3. Service Management (systemd)</h3>
+            <p>On modern Linux distros (Ubuntu, Debian, CentOS), <code>systemctl</code> manages background systems and daemons.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>systemctl start [service]</code></td>
+                            <td>Start a service.</td>
+                            <td><code>sudo systemctl start nginx</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>systemctl stop [service]</code></td>
+                            <td>Stop a service.</td>
+                            <td><code>sudo systemctl stop mysql</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>systemctl restart [service]</code></td>
+                            <td>Restart a service (stops and starts it).</td>
+                            <td><code>sudo systemctl restart php8.2-fpm</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>systemctl status [service]</code></td>
+                            <td>Check current status and tail logs of a service.</td>
+                            <td><code>systemctl status redis-server</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>systemctl enable [service]</code></td>
+                            <td>Configure service to start automatically during system boot.</td>
+                            <td><code>sudo systemctl enable docker</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>journalctl</code></td>
+                            <td>Query logs from the systemd logging journal.</td>
+                            <td>
+                                <code>journalctl -u nginx.service -n 50</code> (last 50 logs of Nginx)<br>
+                                <code>journalctl -u mysql.service -f</code> (follow MySQL logs live)
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>ℹ️ 4. System Info &amp; Hardware Statistics</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>uname</code></td>
+                            <td>Print system kernel, architecture, and OS release details.</td>
+                            <td><code>uname -a</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>uptime</code></td>
+                            <td>Display how long the system has been running, active users, and load average.</td>
+                            <td><code>uptime</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐧 File &amp; Directory Operations – Linux Commands</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <h1>🐧 Linux Commands</h1>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../../../index.html">
+                        <span class="icon">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="../index.html">
+                        <span class="icon">📖</span> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="file-dir.html" class="active">
+                        <span class="icon">📁</span> File &amp; Directory
+                    </a>
+                </li>
+                <li>
+                    <a href="text-processing.html">
+                        <span class="icon">🔍</span> Text &amp; Search
+                    </a>
+                </li>
+                <li>
+                    <a href="editors.html">
+                        <span class="icon">📝</span> Editors &amp; Tools
+                    </a>
+                </li>
+                <li>
+                    <a href="permissions.html">
+                        <span class="icon">🔒</span> Permissions
+                    </a>
+                </li>
+                <li>
+                    <a href="sys-info.html">
+                        <span class="icon">⚙️</span> System &amp; Processes
+                    </a>
+                </li>
+                <li>
+                    <a href="networking.html">
+                        <span class="icon">🌐</span> Network &amp; Transfer
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">Linux Essentials Guide</div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <section class="section">
+            <h2>📁 File &amp; Directory Operations</h2>
+            <p>Everyday terminal command sequences used to navigate, manage, copy, move, and seek files or directories.</p>
+
+            <h3>🧭 1. Navigation &amp; Location</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Common Options / Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>pwd</code></td>
+                            <td>Print Working Directory - shows full absolute path of the current folder.</td>
+                            <td><code>pwd</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>cd [dir]</code></td>
+                            <td>Change Directory - navigate to another directory.</td>
+                            <td>
+                                <code>cd /var/www/html</code> (absolute)<br>
+                                <code>cd ../css</code> (relative)<br>
+                                <code>cd ~</code> (go home)<br>
+                                <code>cd -</code> (go to previous dir)
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>📂 2. Listing &amp; Viewing Structures</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Common Options / Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>ls</code></td>
+                            <td>List directory contents.</td>
+                            <td>
+                                <code>ls -l</code> (long list details)<br>
+                                <code>ls -a</code> (show hidden/dotfiles)<br>
+                                <code>ls -lh</code> (human-readable sizes)<br>
+                                <code>ls -lt</code> (sort by modification time, newest first)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>tree</code></td>
+                            <td>Display directories in tree format.</td>
+                            <td><code>tree -L 2</code> (limit depth to 2 levels)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tip">
+                💡 <strong>Pro Tip:</strong> Combine options for <code>ls</code> to get detailed, human-readable results sorted by time: <code>ls -laht</code>.
+            </div>
+
+            <h3>🛠️ 3. Managing Files &amp; Folders</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Common Options / Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>touch [file]</code></td>
+                            <td>Create an empty file or update access timestamp of an existing file.</td>
+                            <td><code>touch index.php</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>mkdir [dir]</code></td>
+                            <td>Make Directory - create a new folder.</td>
+                            <td>
+                                <code>mkdir storage</code><br>
+                                <code>mkdir -p storage/logs/laravel</code> (parent folders recursively)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>cp [src] [dest]</code></td>
+                            <td>Copy files or directories.</td>
+                            <td>
+                                <code>cp .env.example .env</code><br>
+                                <code>cp -r app/ backup/</code> (recursive copy directory)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>mv [src] [dest]</code></td>
+                            <td>Move or rename files or directories.</td>
+                            <td>
+                                <code>mv old_name.txt new_name.txt</code> (rename)<br>
+                                <code>mv file.txt /tmp/</code> (move)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>rm [file]</code></td>
+                            <td>Remove - delete files or directories.</td>
+                            <td>
+                                <code>rm test.txt</code><br>
+                                <code>rm -r cache/</code> (recursive directory delete)<br>
+                                <code>rm -rf tmp/</code> (force recursive delete - <strong>use caution!</strong>)
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="warning">
+                ⚠️ <strong>WARNING:</strong> Running <code>rm -rf</code> deletes files permanently. Double-check your path before executing this command!
+            </div>
+
+            <h3>🔍 4. Finding Files &amp; Paths</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Explanation</th>
+                            <th>Common Options / Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>find [path] -name [pattern]</code></td>
+                            <td>Search for files in a directory hierarchy.</td>
+                            <td>
+                                <code>find . -name "*.log"</code> (find log files)<br>
+                                <code>find /var/www -type d -name "public"</code> (find directories named public)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>which [command]</code></td>
+                            <td>Locate the binary executable file path for a command.</td>
+                            <td><code>which php</code> or <code>which composer</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note">
+                ℹ️ The <code>find</code> command executes live search recursively. For fast indexed searching, you can also use <code>locate filename</code> (which queries a prebuilt database updated periodically by <code>updatedb</code>).
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>
